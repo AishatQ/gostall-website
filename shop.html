@@ -3,504 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gostall — Shop Groceries</title>
+<title>Gostall — Shop Fresh Groceries</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
-/* ── TOKENS ── */
-:root {
-  --green-deep: #1A3A2A;
-  --green-mid:  #2A5240;
-  --lime:       #B5E550;
-  --lime-dark:  #8DB83A;
-  --cream:      #FAF7F0;
-  --sage-light: #E8F2E3;
-  --sage:       #D4E8D0;
-  --charcoal:   #1C1C1C;
-  --text-muted: #5A6B62;
-  --text-mid:   #3A4A40;
-  --border:     rgba(26,58,42,0.12);
+:root{
+  --green:#1A3A2A;--green-mid:#2A5240;
+  --lime:#B5E550;--lime-dark:#8DB83A;
+  --cream:#FAF7F0;--sage:#D4E8D0;--sage-light:#EEF7E8;
+  --charcoal:#1C1C1C;--muted:#5A6B62;--mid:#3A4A40;
+  --border:rgba(26,58,42,0.12);
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden}
 
-/* ── NAV ── */
-#gs-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 5%;
-  background: rgba(250,247,240,0.95);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-logo {
-  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700;
-  color: var(--green-deep); letter-spacing: -0.03em; text-decoration: none;
-}
-.nav-logo span { color: var(--lime-dark); }
-.nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
-.nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover { color: var(--green-deep); }
-.nav-cta { background: var(--green-deep) !important; color: var(--cream) !important; padding: 0.5rem 1.2rem; border-radius: 50px; }
-.nav-cta:hover { background: var(--green-mid) !important; }
-.nav-cart-btn {
-  display: flex; align-items: center; gap: 0.5rem;
-  background: var(--green-deep); color: var(--cream);
-  border: none; border-radius: 50px; padding: 0.5rem 1.1rem;
-  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
-  cursor: pointer; transition: background 0.2s;
-}
-.nav-cart-btn:hover { background: var(--green-mid); }
-.nav-cart-count {
-  background: var(--lime); color: var(--green-deep);
-  border-radius: 50px; font-size: 0.72rem; font-weight: 700;
-  padding: 0.1rem 0.45rem; min-width: 18px; text-align: center;
-}
-.nav-user-chip {
-  display: flex; align-items: center; gap: 0.4rem;
-  background: var(--sage-light); border: 1px solid var(--border);
-  border-radius: 50px; padding: 0.3rem 0.85rem 0.3rem 0.4rem;
-  font-size: 0.82rem; font-weight: 600; color: var(--green-deep); cursor: pointer;
-}
-.nav-user-avatar {
-  width: 22px; height: 22px; border-radius: 50%; background: var(--lime);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.65rem; font-weight: 700; color: var(--green-deep);
-}
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-}
+/* NAV */
+#g-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:.95rem 5%;background:rgba(250,247,240,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.g-logo{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--green);letter-spacing:-.03em;text-decoration:none}
+.g-logo span{color:var(--lime-dark)}
+.g-nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none}
+.g-nav-links a{font-size:.87rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color .2s}
+.g-nav-links a:hover{color:var(--green)}
+.g-nav-cta{background:var(--green)!important;color:var(--cream)!important;padding:.48rem 1.1rem;border-radius:50px;font-weight:600!important}
+.nav-right{display:flex;align-items:center;gap:.7rem}
+.nav-cart-btn{display:flex;align-items:center;gap:.45rem;background:var(--green);color:var(--cream);border:none;border-radius:50px;padding:.48rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:background .2s}
+.nav-cart-btn:hover{background:var(--green-mid)}
+.cart-count{background:var(--lime);color:var(--green);border-radius:50px;font-size:.72rem;font-weight:700;padding:.08rem .42rem;min-width:18px;text-align:center}
+.user-chip{display:flex;align-items:center;gap:.4rem;background:var(--sage-light);border:1px solid var(--border);border-radius:50px;padding:.28rem .85rem .28rem .35rem;font-size:.82rem;font-weight:600;color:var(--green);cursor:pointer;white-space:nowrap}
+.user-av{width:22px;height:22px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--green)}
+.g-hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.g-hamburger span{display:block;width:22px;height:2px;background:var(--green);border-radius:2px}
+.g-mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,247,240,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1.1rem 5%;flex-direction:column}
+.g-mobile-menu.open{display:flex}
+.g-mobile-menu a{font-size:.97rem;font-weight:500;color:var(--mid);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--border);display:block}
+.g-mobile-menu a:last-child{border-bottom:none;color:var(--green);font-weight:700}
+@media(max-width:768px){.g-nav-links{display:none}.g-hamburger{display:flex}}
 
+/* LAYOUT */
+.page-wrap{max-width:1200px;margin:0 auto;padding:5.5rem 5% 4rem;display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start}
+@media(max-width:860px){.page-wrap{grid-template-columns:1fr;padding-top:5rem}}
 
-/* ── NAV ── */
-#gs-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 5%;
-  background: rgba(250,247,240,0.95);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-logo {
-  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700;
-  color: var(--green-deep); letter-spacing: -0.03em; text-decoration: none;
-}
-.nav-logo span { color: var(--lime-dark); }
-.nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
-.nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--green-deep); font-weight: 600; }
-.nav-cta { background: var(--green-deep) !important; color: var(--cream) !important; padding: 0.5rem 1.2rem; border-radius: 50px; }
-.nav-cta:hover { background: var(--green-mid) !important; }
-.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
-.hamburger span { display: block; width: 22px; height: 2px; background: var(--green-deep); border-radius: 2px; }
-.mobile-menu {
-  display: none; position: absolute; top: 100%; left: 0; right: 0;
-  background: rgba(250,247,240,0.98); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 1.2rem 5%; flex-direction: column; gap: 0;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--text-mid); text-decoration: none; padding: 0.65rem 0; border-bottom: 1px solid var(--border); display: block; }
-.mobile-menu a:last-child { border-bottom: none; }
-.mobile-menu a.active { color: var(--green-deep); font-weight: 600; }
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-}
+/* PAGE HEADER */
+.page-header{margin-bottom:1.6rem}
+.page-header h1{font-family:'Fraunces',serif;font-size:1.95rem;font-weight:700;color:var(--green);letter-spacing:-.025em;margin-bottom:.28rem}
+.page-header p{font-size:.88rem;color:var(--muted)}
 
-/* ── FOOTER ── */
-#gs-footer { background: var(--green-deep); padding: 3.5rem 5% 2rem; }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-.footer-logo-text { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); margin-bottom: 0.8rem; display: block; }
-.footer-logo-text span { color: var(--lime); }
-.footer-tagline { font-size: 0.85rem; color: rgba(250,247,240,0.5); line-height: 1.7; max-width: 220px; }
-.footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,247,240,0.35); margin-bottom: 1rem; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-.footer-col ul a { font-size: 0.84rem; color: rgba(250,247,240,0.55); text-decoration: none; transition: color 0.2s; }
-.footer-col ul a:hover { color: var(--cream); }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
-.footer-bottom p { font-size: 0.78rem; color: rgba(250,247,240,0.35); }
-.footer-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.footer-badge { font-size: 0.7rem; font-weight: 600; color: rgba(250,247,240,0.4); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.22rem 0.55rem; }
-@media (max-width: 768px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
-@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+/* SEARCH */
+.search-bar{display:flex;align-items:center;gap:.6rem;background:white;border:1px solid var(--border);border-radius:12px;padding:.68rem .95rem;margin-bottom:1.3rem}
+.search-bar input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--charcoal);background:transparent}
+.search-bar input::placeholder{color:var(--muted)}
 
-/* ── PAGE LAYOUT ── */
-.page-wrapper {
-  max-width: 1200px; margin: 0 auto;
-  padding: 5.5rem 5% 4rem;
-  display: grid; grid-template-columns: 1fr 340px;
-  gap: 2rem; align-items: start;
-}
-@media (max-width: 860px) {
-  .page-wrapper { grid-template-columns: 1fr; padding-top: 5rem; }
+/* CATEGORY CHIPS */
+.cat-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.cat-chip{font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;padding:.38rem .85rem;border-radius:50px;border:1px solid var(--border);background:white;color:var(--mid);cursor:pointer;transition:all .15s;white-space:nowrap}
+.cat-chip:hover{border-color:var(--lime-dark);color:var(--green)}
+.cat-chip.active{background:var(--green);color:var(--cream);border-color:var(--green)}
+
+/* CATALOGUE */
+.cat-block{margin-bottom:2.2rem}
+.cat-heading{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;color:var(--green);margin-bottom:.9rem}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:.9rem}
+
+/* ITEM CARD */
+.item-card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.item-card:hover{border-color:rgba(26,58,42,.22)}
+.item-card.in-cart{border-color:var(--lime-dark);background:#FAFFF5}
+.item-img{width:100%;aspect-ratio:1/1;background:var(--sage-light);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item-img img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.item-card:hover .item-img img{transform:scale(1.04)}
+.item-img-ph{font-size:2.2rem;opacity:.4}
+.item-body{padding:.7rem .82rem .85rem;display:flex;flex-direction:column;gap:.28rem;flex:1}
+.item-name{font-size:.83rem;font-weight:600;color:var(--charcoal);line-height:1.3}
+.item-unit{font-size:.7rem;color:var(--muted)}
+.item-price{font-size:.9rem;font-weight:700;color:var(--green);margin-top:auto;padding-top:.22rem}
+.item-ctrl{margin-top:.45rem;display:flex;align-items:center;gap:.38rem}
+.qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--sage-light);color:var(--green);font-size:1rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0;line-height:1}
+.qty-btn:hover{background:var(--sage)}
+.qty-num{font-size:.88rem;font-weight:700;color:var(--charcoal);min-width:20px;text-align:center}
+.add-btn{width:100%!important;border-radius:8px!important;height:30px;background:var(--green)!important;color:var(--cream)!important;border-color:var(--green)!important;font-size:.78rem!important;font-weight:600!important}
+.add-btn:hover{background:var(--green-mid)!important}
+.no-results{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.9rem;display:none}
+
+/* ORDER PANEL */
+.order-panel{position:sticky;top:5.5rem;background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.panel-head{background:var(--green);padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between}
+.panel-head h2{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;color:var(--cream)}
+.panel-ct{background:var(--lime);color:var(--green);font-size:.7rem;font-weight:700;padding:.18rem .5rem;border-radius:50px}
+.panel-body{padding:1.1rem 1.4rem}
+.fee-pills{display:flex;gap:.55rem;margin-bottom:1.1rem}
+.fee-pill{flex:1;background:var(--sage-light);border:1px solid var(--border);border-radius:9px;padding:.5rem .6rem;text-align:center}
+.fee-pill-l{font-size:.66rem;color:var(--muted);margin-bottom:.14rem}
+.fee-pill-v{font-size:.84rem;font-weight:700;color:var(--green)}
+.empty-cart{text-align:center;padding:1.8rem .8rem}
+.empty-cart-icon{font-size:2rem;margin-bottom:.65rem}
+.empty-cart p{font-size:.83rem;color:var(--muted);line-height:1.5}
+.cart-items{margin-bottom:1.1rem}
+.cart-item{display:flex;align-items:center;gap:.65rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-thumb{width:34px;height:34px;border-radius:7px;object-fit:cover;flex-shrink:0;background:var(--sage-light)}
+.cart-thumb-ph{width:34px;height:34px;border-radius:7px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cart-info{flex:1;min-width:0}
+.cart-item-name{font-size:.8rem;font-weight:600;color:var(--charcoal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-qty{font-size:.72rem;color:var(--muted)}
+.cart-item-price{font-size:.8rem;font-weight:700;color:var(--green);flex-shrink:0}
+.cart-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0 .18rem;flex-shrink:0;transition:color .15s}
+.cart-remove:hover{color:#c0392b}
+.addr-label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:.35rem}
+.addr-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:.62rem .85rem;font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color .2s;margin-bottom:1rem}
+.addr-input:focus{border-color:var(--lime-dark)}
+.addr-input::placeholder{color:var(--muted)}
+.fee-breakdown{background:var(--sage-light);border-radius:11px;padding:.9rem;margin-bottom:1rem}
+.fee-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.26rem 0}
+.fee-lbl{color:var(--muted)}
+.fee-val{font-weight:600;color:var(--mid)}
+.fee-divider{border:none;border-top:1px solid var(--border);margin:.4rem 0}
+.fee-total{display:flex;justify-content:space-between;align-items:center;padding-top:.28rem}
+.fee-total-lbl{font-size:.9rem;font-weight:600;color:var(--green)}
+.fee-total-val{font-family:'Fraunces',serif;font-size:1.28rem;font-weight:700;color:var(--green)}
+.checkout-btn{width:100%;background:var(--lime);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;padding:.86rem;border:none;border-radius:11px;cursor:pointer;margin-bottom:.65rem;transition:background .15s,transform .1s}
+.checkout-btn:hover{background:#c9f55f;transform:translateY(-1px)}
+.checkout-note{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.5}
+
+@media(max-width:860px){
+  .order-panel{position:fixed;bottom:0;left:0;right:0;top:auto;border-radius:18px 18px 0 0;z-index:150;transform:translateY(calc(100% - 64px));transition:transform .35s ease;box-shadow:0 -4px 28px rgba(0,0,0,.11);max-height:88vh;overflow-y:auto}
+  .order-panel.expanded{transform:translateY(0)}
+  .panel-head{cursor:pointer}
+  .panel-head::after{content:'▲';color:rgba(250,247,240,.4);font-size:.62rem}
+  .order-panel.expanded .panel-head::after{transform:rotate(180deg)}
 }
 
-/* ── PAGE HEADER ── */
-.page-header { margin-bottom: 1.8rem; }
-.page-header h1 {
-  font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700;
-  color: var(--green-deep); letter-spacing: -0.025em; margin-bottom: 0.3rem;
-}
-.page-header p { font-size: 0.9rem; color: var(--text-muted); }
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(14px);background:var(--green);color:var(--cream);font-size:.83rem;font-weight:500;padding:.62rem 1.3rem;border-radius:50px;opacity:0;transition:all .25s;pointer-events:none;z-index:900;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ── SEARCH ── */
-.search-bar {
-  display: flex; align-items: center; gap: 0.6rem;
-  background: white; border: 1px solid var(--border);
-  border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 1.5rem;
-}
-.search-bar input {
-  flex: 1; border: none; outline: none;
-  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
-  color: var(--charcoal); background: transparent;
-}
-.search-bar input::placeholder { color: var(--text-muted); }
+/* OVERLAY BACKDROP */
+.overlay{position:fixed;inset:0;z-index:700;background:rgba(10,25,16,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:all}
 
-/* ── CATEGORY CHIPS ── */
-.category-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.cat-chip {
-  font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
-  padding: 0.4rem 0.9rem; border-radius: 50px;
-  border: 1px solid var(--border); background: white; color: var(--text-mid);
-  cursor: pointer; transition: all 0.15s; white-space: nowrap;
-}
-.cat-chip:hover { border-color: var(--lime-dark); color: var(--green-deep); }
-.cat-chip.active { background: var(--green-deep); color: var(--cream); border-color: var(--green-deep); }
+/* AUTH MODAL */
+.auth-modal{background:white;border-radius:22px;width:100%;max-width:420px;overflow:hidden;transform:translateY(16px) scale(.97);transition:transform .25s;max-height:94vh;overflow-y:auto}
+.overlay.open .auth-modal{transform:translateY(0) scale(1)}
+.auth-head{background:var(--green);padding:1.5rem 1.7rem 1.2rem;position:relative}
+.auth-head h2{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--cream);margin-bottom:.28rem}
+.auth-head p{font-size:.83rem;color:rgba(250,247,240,.6);line-height:1.5}
+.auth-x{position:absolute;top:.95rem;right:.95rem;background:rgba(255,255,255,.12);border:none;color:var(--cream);width:30px;height:30px;border-radius:50%;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.auth-x:hover{background:rgba(255,255,255,.22)}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border)}
+.auth-tab{flex:1;padding:.8rem;font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:600;border:none;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.auth-tab.active{color:var(--green);border-bottom-color:var(--lime-dark)}
+.auth-body{padding:1.4rem 1.7rem}
+.auth-panel{display:none}
+.auth-panel.active{display:block}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.auth-field{margin-bottom:.9rem}
+.auth-lbl{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:.35rem}
+.auth-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:.68rem .88rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color .2s}
+.auth-input:focus{border-color:var(--lime-dark)}
+.auth-input::placeholder{color:var(--muted)}
+.auth-err{background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:.52rem .8rem;font-size:.8rem;color:#991B1B;margin-bottom:.8rem;display:none}
+.auth-err.show{display:block}
+.auth-submit{width:100%;background:var(--lime);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;padding:.86rem;border:none;border-radius:11px;cursor:pointer;transition:background .15s,transform .1s}
+.auth-submit:hover{background:#c9f55f;transform:translateY(-1px)}
+.auth-divider{display:flex;align-items:center;gap:.7rem;margin:.95rem 0;color:var(--muted);font-size:.77rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.google-btn{width:100%;background:white;border:1px solid var(--border);border-radius:11px;padding:.7rem;font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:600;color:var(--charcoal);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;transition:background .15s}
+.google-btn:hover{background:var(--cream)}
+.auth-switch{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.9rem}
+.auth-switch a{color:var(--lime-dark);font-weight:600;cursor:pointer}
 
-/* ── CATALOGUE GRID ── */
-.category-block { margin-bottom: 2.5rem; }
-.cat-heading {
-  font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700;
-  color: var(--green-deep); margin-bottom: 1rem;
-}
-.items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+/* PAYMENT MODAL */
+.pay-modal{background:white;border-radius:20px;width:100%;max-width:400px;overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .25s;max-height:92vh;overflow-y:auto}
+.overlay.open .pay-modal{transform:translateY(0) scale(1)}
+.pay-head{background:var(--green);padding:1.2rem 1.4rem .95rem;display:flex;align-items:flex-start;justify-content:space-between}
+.pay-merchant{font-size:.72rem;color:rgba(250,247,240,.5);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.22rem}
+.pay-amount{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:var(--cream);line-height:1}
+.pay-sub{font-size:.72rem;color:rgba(250,247,240,.42);margin-top:.28rem}
+.pay-x{background:rgba(255,255,255,.1);border:none;color:var(--cream);width:28px;height:28px;border-radius:50%;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.pay-x:hover{background:rgba(255,255,255,.2)}
+.pay-secured{background:var(--green-mid);padding:.45rem 1.4rem;display:flex;align-items:center;gap:.4rem}
+.pay-secured span{font-size:.68rem;color:rgba(250,247,240,.45)}
+.pay-secured b{font-size:.68rem;color:var(--lime);letter-spacing:.06em}
+.pay-body{padding:1.3rem 1.4rem}
+.pay-field{margin-bottom:.9rem}
+.pay-lbl{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:.35rem}
+.pay-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:.68rem .88rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color .2s}
+.pay-input:focus{border-color:var(--lime-dark)}
+.pay-input::placeholder{color:var(--muted)}
+.pay-note{font-size:.78rem;color:var(--muted);line-height:1.55;margin-bottom:1rem}
+.pay-btn{width:100%;background:var(--lime);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;padding:.86rem;border:none;border-radius:11px;cursor:pointer;transition:background .15s,transform .1s}
+.pay-btn:hover{background:#c9f55f;transform:translateY(-1px)}
 
-/* ── ITEM CARD ── */
-.item-card {
-  background: white; border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden;
-  display: flex; flex-direction: column;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.item-card:hover { border-color: rgba(26,58,42,0.25); box-shadow: 0 2px 12px rgba(26,58,42,0.07); }
-.item-card.in-cart { border-color: var(--lime-dark); background: #FAFFF5; }
+/* SUCCESS SCREEN */
+.pay-success{display:none;padding:2.4rem 1.7rem;text-align:center}
+.pay-success.show{display:block}
+.success-check{width:62px;height:62px;background:var(--lime);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 1.1rem}
+.success-title{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--green);margin-bottom:.45rem}
+.success-sub{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1.3rem}
+.success-ref{background:var(--sage-light);border-radius:9px;padding:.6rem .95rem;font-size:.78rem;color:var(--mid);margin-bottom:1.3rem;font-family:monospace;letter-spacing:.05em}
+.success-track{display:block;background:var(--lime);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;padding:.82rem;border:none;border-radius:11px;cursor:pointer;text-decoration:none;transition:background .15s;margin-bottom:.65rem}
+.success-track:hover{background:#c9f55f}
+.success-back{background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.82rem;border:none;cursor:pointer;text-decoration:underline;width:100%}
 
-.item-img-wrap {
-  width: 100%; aspect-ratio: 1/1;
-  background: var(--sage-light); overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-}
-.item-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
-.item-card:hover .item-img-wrap img { transform: scale(1.04); }
-.item-img-placeholder { font-size: 2.4rem; opacity: 0.45; }
-
-.item-card-body { padding: 0.75rem 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
-.item-name { font-size: 0.85rem; font-weight: 600; color: var(--charcoal); line-height: 1.3; }
-.item-unit { font-size: 0.72rem; color: var(--text-muted); }
-.item-price { font-size: 0.9rem; font-weight: 700; color: var(--green-deep); margin-top: auto; padding-top: 0.25rem; }
-.item-controls { margin-top: 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
-
-.qty-btn {
-  width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--sage-light);
-  color: var(--green-deep); font-size: 1.1rem; font-weight: 600;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: background 0.15s; flex-shrink: 0; line-height: 1;
-}
-.qty-btn:hover { background: var(--sage); }
-.qty-display { font-size: 0.88rem; font-weight: 700; color: var(--charcoal); min-width: 20px; text-align: center; }
-.add-btn {
-  width: 100% !important; border-radius: 8px !important; height: 32px;
-  background: var(--green-deep) !important; color: var(--cream) !important;
-  border-color: var(--green-deep) !important; font-size: 0.8rem !important; font-weight: 600 !important;
-}
-.add-btn:hover { background: var(--green-mid) !important; }
-
-.no-results { text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.9rem; display: none; }
-
-/* ── ORDER PANEL ── */
-.order-panel {
-  position: sticky; top: 5.5rem;
-  background: white; border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
-}
-.panel-header {
-  background: var(--green-deep); padding: 1.2rem 1.5rem;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.panel-header h2 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; color: var(--cream); }
-.panel-count { background: var(--lime); color: var(--green-deep); font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 50px; }
-.panel-body { padding: 1.2rem 1.5rem; }
-
-.fee-pills { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; }
-.fee-pill { flex: 1; background: var(--sage-light); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.6rem; text-align: center; }
-.fee-pill-label { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 0.15rem; }
-.fee-pill-value { font-size: 0.85rem; font-weight: 700; color: var(--green-deep); }
-
-.empty-cart { text-align: center; padding: 2rem 1rem; }
-.empty-cart-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
-.empty-cart p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
-
-.cart-items { margin-bottom: 1.2rem; }
-.cart-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
-.cart-item:last-child { border-bottom: none; }
-.cart-thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--sage-light); }
-.cart-thumb-emoji { width: 36px; height: 36px; border-radius: 8px; background: var(--sage-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
-.cart-item-info { flex: 1; min-width: 0; }
-.cart-item-name { font-size: 0.82rem; font-weight: 600; color: var(--charcoal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cart-item-qty { font-size: 0.73rem; color: var(--text-muted); }
-.cart-item-price { font-size: 0.82rem; font-weight: 700; color: var(--green-deep); flex-shrink: 0; }
-.cart-item-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; padding: 0 0.2rem; flex-shrink: 0; transition: color 0.15s; }
-.cart-item-remove:hover { color: #c0392b; }
-
-.address-field { margin-bottom: 1.1rem; }
-.address-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); margin-bottom: 0.35rem; }
-.address-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.85rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s; }
-.address-input:focus { border-color: var(--lime-dark); }
-.address-input::placeholder { color: var(--text-muted); }
-
-.fee-breakdown { background: var(--sage-light); border-radius: 12px; padding: 1rem; margin-bottom: 1.1rem; }
-.fee-row { display: flex; justify-content: space-between; font-size: 0.83rem; padding: 0.28rem 0; }
-.fee-label { color: var(--text-muted); }
-.fee-value { font-weight: 600; color: var(--text-mid); }
-.fee-divider { border: none; border-top: 1px solid var(--border); margin: 0.45rem 0; }
-.fee-total-row { display: flex; justify-content: space-between; align-items: center; padding-top: 0.3rem; }
-.fee-total-label { font-size: 0.92rem; font-weight: 600; color: var(--green-deep); }
-.fee-total-value { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--green-deep); }
-
-.checkout-btn { width: 100%; background: var(--lime); color: var(--green-deep); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700; padding: 0.88rem; border: none; border-radius: 12px; cursor: pointer; margin-bottom: 0.7rem; transition: background 0.15s, transform 0.1s; }
-.checkout-btn:hover { background: #c9f55f; transform: translateY(-1px); }
-.checkout-btn:disabled { background: var(--sage); color: var(--text-muted); cursor: not-allowed; transform: none; }
-.checkout-note { font-size: 0.73rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
-
-@media (max-width: 860px) {
-  .order-panel {
-    position: fixed; bottom: 0; left: 0; right: 0; top: auto;
-    border-radius: 20px 20px 0 0; z-index: 150;
-    transform: translateY(calc(100% - 68px));
-    transition: transform 0.35s ease;
-    box-shadow: 0 -4px 30px rgba(0,0,0,0.12);
-    max-height: 88vh; overflow-y: auto;
-  }
-  .order-panel.expanded { transform: translateY(0); }
-  .panel-header { cursor: pointer; }
-  .panel-header::after { content: '▲'; color: rgba(250,247,240,0.45); font-size: 0.65rem; }
-  .order-panel.expanded .panel-header::after { transform: rotate(180deg); }
-}
-
-/* ── TOAST ── */
-.toast {
-  position: fixed; bottom: 2rem; left: 50%;
-  transform: translateX(-50%) translateY(16px);
-  background: var(--green-deep); color: var(--cream);
-  font-size: 0.84rem; font-weight: 500; padding: 0.65rem 1.3rem;
-  border-radius: 50px; opacity: 0; transition: all 0.25s ease;
-  pointer-events: none; z-index: 600; white-space: nowrap;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ── AUTH MODAL ── */
-.overlay {
-  position: fixed; inset: 0; z-index: 700;
-  background: rgba(10,25,16,0.7); backdrop-filter: blur(6px);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
-  opacity: 0; pointer-events: none; transition: opacity 0.25s;
-}
-.overlay.open { opacity: 1; pointer-events: all; }
-.auth-modal {
-  background: white; border-radius: 24px; width: 100%; max-width: 420px;
-  overflow: hidden; transform: translateY(18px) scale(0.97);
-  transition: transform 0.25s; max-height: 95vh; overflow-y: auto;
-}
-.overlay.open .auth-modal { transform: translateY(0) scale(1); }
-
-.auth-head {
-  background: var(--green-deep); padding: 1.6rem 1.8rem 1.3rem; position: relative;
-}
-.auth-head h2 { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 700; color: var(--cream); margin-bottom: 0.3rem; }
-.auth-head p { font-size: 0.84rem; color: rgba(250,247,240,0.6); line-height: 1.5; }
-.auth-x {
-  position: absolute; top: 1rem; right: 1rem;
-  background: rgba(255,255,255,0.12); border: none; color: var(--cream);
-  width: 32px; height: 32px; border-radius: 50%; font-size: 1rem;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: background 0.15s;
-}
-.auth-x:hover { background: rgba(255,255,255,0.22); }
-
-.auth-tabs { display: flex; border-bottom: 1px solid var(--border); }
-.auth-tab {
-  flex: 1; padding: 0.85rem; font-family: 'DM Sans', sans-serif;
-  font-size: 0.88rem; font-weight: 600; border: none; background: transparent;
-  color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s;
-}
-.auth-tab.active { color: var(--green-deep); border-bottom-color: var(--lime-dark); }
-
-.auth-body { padding: 1.5rem 1.8rem; }
-.auth-panel { display: none; }
-.auth-panel.active { display: block; }
-
-.auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-.auth-field { margin-bottom: 1rem; }
-.auth-label { display: block; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); margin-bottom: 0.38rem; }
-.auth-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s; }
-.auth-input:focus { border-color: var(--lime-dark); }
-.auth-input::placeholder { color: var(--text-muted); }
-
-.auth-err { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.81rem; color: #991B1B; margin-bottom: 0.8rem; display: none; }
-.auth-err.show { display: block; }
-
-.auth-btn { width: 100%; background: var(--lime); color: var(--green-deep); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700; padding: 0.88rem; border: none; border-radius: 12px; cursor: pointer; transition: background 0.15s, transform 0.1s; }
-.auth-btn:hover { background: #c9f55f; transform: translateY(-1px); }
-
-.auth-divider { display: flex; align-items: center; gap: 0.7rem; margin: 1rem 0; color: var(--text-muted); font-size: 0.78rem; }
-.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-.google-btn { width: 100%; background: white; border: 1px solid var(--border); border-radius: 12px; padding: 0.72rem; font-family: 'DM Sans', sans-serif; font-size: 0.87rem; font-weight: 600; color: var(--charcoal); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.55rem; transition: background 0.15s; }
-.google-btn:hover { background: var(--cream); }
-
-.auth-switch { text-align: center; font-size: 0.81rem; color: var(--text-muted); margin-top: 1rem; }
-.auth-switch a { color: var(--lime-dark); font-weight: 600; cursor: pointer; }
-
-/* ── PAYMENT MODAL ── */
-.pay-overlay {
-  position: fixed; inset: 0; z-index: 700;
-  background: rgba(10,25,16,0.65); backdrop-filter: blur(5px);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
-  opacity: 0; pointer-events: none; transition: opacity 0.25s;
-}
-.pay-overlay.open { opacity: 1; pointer-events: all; }
-.pay-modal {
-  background: white; border-radius: 20px; width: 100%; max-width: 420px;
-  overflow: hidden; transform: translateY(16px) scale(0.98);
-  transition: transform 0.25s; max-height: 93vh; overflow-y: auto;
-}
-.pay-overlay.open .pay-modal { transform: translateY(0) scale(1); }
-
-.ps-head { background: var(--green-deep); padding: 1.3rem 1.5rem 1rem; display: flex; align-items: flex-start; justify-content: space-between; }
-.ps-merchant { font-size: 0.75rem; color: rgba(250,247,240,0.5); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.25rem; }
-.ps-amount { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; color: var(--cream); line-height: 1; }
-.ps-sub { font-size: 0.75rem; color: rgba(250,247,240,0.45); margin-top: 0.3rem; }
-.ps-x { background: rgba(255,255,255,0.1); border: none; color: var(--cream); width: 30px; height: 30px; border-radius: 50%; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
-.ps-x:hover { background: rgba(255,255,255,0.2); }
-
-.ps-secured { background: var(--green-mid); padding: 0.48rem 1.5rem; display: flex; align-items: center; gap: 0.4rem; }
-.ps-secured span { font-size: 0.7rem; color: rgba(250,247,240,0.5); }
-.ps-secured b { font-size: 0.7rem; color: var(--lime); letter-spacing: 0.06em; }
-
-.ps-email-row { padding: 0.85rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
-.ps-email-row input { flex: 1; border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 0.87rem; color: var(--charcoal); background: transparent; }
-.ps-email-row input::placeholder { color: var(--text-muted); }
-
-.ps-methods { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-.ps-methods::-webkit-scrollbar { display: none; }
-.ps-method-tab { flex-shrink: 0; padding: 0.78rem 1.15rem; font-family: 'DM Sans', sans-serif; font-size: 0.81rem; font-weight: 500; color: var(--text-muted); border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; white-space: nowrap; }
-.ps-method-tab:hover { color: var(--green-deep); }
-.ps-method-tab.active { color: var(--green-deep); border-bottom-color: var(--lime-dark); font-weight: 600; }
-
-.ps-panel { display: none; padding: 1.4rem 1.5rem; }
-.ps-panel.active { display: block; }
-
-.ps-field { margin-bottom: 1rem; }
-.ps-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); margin-bottom: 0.38rem; }
-.ps-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.68rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s; }
-.ps-input:focus { border-color: var(--lime-dark); }
-.ps-input::placeholder { color: var(--text-muted); }
-.ps-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-.ps-pay-btn { width: 100%; background: var(--lime); color: var(--green-deep); font-family: 'DM Sans', sans-serif; font-size: 0.93rem; font-weight: 700; padding: 0.88rem; border: none; border-radius: 12px; cursor: pointer; margin-top: 0.4rem; transition: background 0.15s, transform 0.1s; }
-.ps-pay-btn:hover { background: #c9f55f; transform: translateY(-1px); }
-
-.transfer-box { background: var(--sage-light); border: 1.5px dashed var(--lime-dark); border-radius: 14px; padding: 1.2rem; text-align: center; margin-bottom: 1rem; }
-.transfer-bank { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 0.25rem; }
-.transfer-acct { font-family: 'Fraunces', serif; font-size: 1.75rem; font-weight: 700; color: var(--green-deep); letter-spacing: 0.05em; margin-bottom: 0.2rem; }
-.transfer-name { font-size: 0.8rem; color: var(--text-mid); font-weight: 500; }
-.copy-btn { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--green-deep); cursor: pointer; margin-top: 0.8rem; transition: background 0.15s; }
-.copy-btn:hover { background: var(--sage); }
-.transfer-timer { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 1rem; display: flex; align-items: center; justify-content: space-between; margin: 1rem 0; }
-.transfer-timer span { font-size: 0.78rem; color: var(--text-muted); }
-.transfer-timer b { font-size: 0.88rem; font-weight: 700; color: var(--green-deep); font-variant-numeric: tabular-nums; }
-.transfer-confirm-btn { width: 100%; background: var(--green-deep); color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; padding: 0.85rem; border: none; border-radius: 12px; cursor: pointer; transition: background 0.15s; }
-.transfer-confirm-btn:hover { background: var(--green-mid); }
-
-.ussd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
-.ussd-bank { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 0.75rem; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-.ussd-bank:hover, .ussd-bank.selected { border-color: var(--lime-dark); background: var(--sage-light); }
-.ussd-bank-name { font-size: 0.81rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.18rem; }
-.ussd-bank-code { font-size: 0.72rem; color: var(--text-muted); }
-.ussd-dial { background: var(--green-deep); border-radius: 12px; padding: 1rem; text-align: center; margin-bottom: 1rem; display: none; }
-.ussd-dial.show { display: block; }
-.ussd-dial span { font-size: 0.73rem; color: rgba(250,247,240,0.5); display: block; margin-bottom: 0.3rem; }
-.ussd-dial b { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; color: var(--lime); letter-spacing: 0.05em; }
-
-.ps-success { display: none; padding: 2.5rem 1.8rem; text-align: center; }
-.ps-success.show { display: block; }
-.success-check { width: 64px; height: 64px; background: var(--lime); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.2rem; }
-.success-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--green-deep); margin-bottom: 0.5rem; }
-.success-sub { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.4rem; }
-.success-ref { background: var(--sage-light); border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.4rem; font-family: monospace; letter-spacing: 0.05em; }
-.success-actions { display: flex; flex-direction: column; gap: 0.7rem; }
-.success-track-btn { display: block; background: var(--lime); color: var(--green-deep); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 700; padding: 0.85rem; border: none; border-radius: 12px; cursor: pointer; text-decoration: none; transition: background 0.15s; }
-.success-track-btn:hover { background: #c9f55f; }
-.success-back-btn { background: transparent; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 0.84rem; font-weight: 500; padding: 0.5rem; border: none; cursor: pointer; text-decoration: underline; }
-
-/* ── FOOTER ── */
-#gs-footer { background: var(--green-deep); padding: 3.5rem 5% 2rem; }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-.footer-logo-text { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); margin-bottom: 0.8rem; display: block; }
-.footer-logo-text span { color: var(--lime); }
-.footer-tagline { font-size: 0.85rem; color: rgba(250,247,240,0.5); line-height: 1.7; max-width: 220px; }
-.footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,247,240,0.35); margin-bottom: 1rem; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-.footer-col ul a { font-size: 0.84rem; color: rgba(250,247,240,0.55); text-decoration: none; transition: color 0.2s; }
-.footer-col ul a:hover { color: var(--cream); }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
-.footer-bottom p { font-size: 0.78rem; color: rgba(250,247,240,0.35); }
-.footer-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.footer-badge { font-size: 0.7rem; font-weight: 600; color: rgba(250,247,240,0.4); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.22rem 0.55rem; }
-@media (max-width: 768px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
-  .footer-bottom { flex-direction: column; text-align: center; }
-}
-@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+/* FOOTER */
+#g-footer{background:var(--green);padding:3.2rem 5% 1.8rem}
+.g-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+.g-footer-logo{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--cream);display:block;margin-bottom:.7rem}
+.g-footer-logo span{color:var(--lime)}
+.g-footer-tagline{font-size:.84rem;color:rgba(250,247,240,.5);line-height:1.7;max-width:210px}
+.g-footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,247,240,.3);margin-bottom:.85rem}
+.g-footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.g-footer-col ul a{font-size:.83rem;color:rgba(250,247,240,.55);text-decoration:none;transition:color .2s}
+.g-footer-col ul a:hover{color:var(--cream)}
+.g-footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+.g-footer-bottom p{font-size:.76rem;color:rgba(250,247,240,.3)}
+.g-footer-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.g-footer-badge{font-size:.68rem;font-weight:600;color:rgba(250,247,240,.35);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.18rem .5rem}
+@media(max-width:768px){.g-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.g-footer-grid{grid-template-columns:1fr}.g-footer-bottom{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="gs-nav">
-  <a href="index.html" class="nav-logo">Gostall<span>.</span></a>
-  <ul class="nav-links">
+<nav id="g-nav">
+  <a href="index.html" class="g-logo">Gostall<span>.</span></a>
+  <ul class="g-nav-links">
     <li><a href="index.html#how-it-works">How it works</a></li>
-    <li><a href="index.html#why-gostall">Why Gostall</a></li>
-    <li><a href="index.html#earn">Earn with us</a></li>
+    <li><a href="join.html">Join as shopper/rider</a></li>
     <li><a href="tracking.html">Track order</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:0.8rem;">
+  <button class="g-hamburger" onclick="document.querySelector('.g-mobile-menu').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="g-mobile-menu">
+    <a href="index.html#how-it-works">How it works</a>
+    <a href="join.html">Join as shopper/rider</a>
+    <a href="tracking.html">Track order</a>
+  </div>
+  <div class="nav-right">
     <div id="user-area"></div>
     <button class="nav-cart-btn" onclick="toggleMobileCart()">
-      🛒 Cart <span class="nav-cart-count" id="nav-cart-count">0</span>
+      🛒 Cart <span class="cart-count" id="cart-count">0</span>
     </button>
   </div>
 </nav>
 
 <!-- PAGE -->
-<div class="page-wrapper">
+<div class="page-wrap">
 
   <!-- CATALOGUE -->
-  <div class="catalogue-area">
+  <div>
     <div class="page-header">
-      <h1>Shop groceries</h1>
-      <p>Browse, add items, and see your full total before you confirm.</p>
+      <h1>Shop fresh groceries</h1>
+      <p>Picked from the market, delivered same day. See your full total before you confirm.</p>
     </div>
 
     <div class="search-bar">
-      <span style="color:var(--text-muted)">🔍</span>
+      <span style="color:var(--muted)">🔍</span>
       <input type="text" id="search-input" placeholder="Search tomatoes, rice, chicken…" oninput="filterItems()">
     </div>
 
-    <div class="category-filters">
+    <div class="cat-filters">
       <button class="cat-chip active" onclick="filterCat(this,'all')">All items</button>
       <button class="cat-chip" onclick="filterCat(this,'Vegetables')">🥦 Vegetables</button>
       <button class="cat-chip" onclick="filterCat(this,'Fruits')">🍎 Fruits</button>
@@ -517,40 +283,36 @@ body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(
 
   <!-- ORDER PANEL -->
   <div class="order-panel" id="order-panel">
-    <div class="panel-header" onclick="toggleMobileCart()">
+    <div class="panel-head" onclick="toggleMobileCart()">
       <h2>Your order</h2>
-      <span class="panel-count" id="panel-count">0 items</span>
+      <span class="panel-ct" id="panel-count">0 items</span>
     </div>
     <div class="panel-body">
       <div class="fee-pills">
-        <div class="fee-pill"><div class="fee-pill-label">Shopping fee</div><div class="fee-pill-value">₦800</div></div>
-        <div class="fee-pill"><div class="fee-pill-label">Service fee</div><div class="fee-pill-value">₦200</div></div>
+        <div class="fee-pill"><div class="fee-pill-l">Shopping fee</div><div class="fee-pill-v">₦3,500</div></div>
+        <div class="fee-pill"><div class="fee-pill-l">Delivery fee</div><div class="fee-pill-v">₦500</div></div>
       </div>
-
       <div id="empty-cart" class="empty-cart">
         <div class="empty-cart-icon">🛒</div>
         <p>Your cart is empty.<br>Add items to get started.</p>
       </div>
-
-      <div id="cart-items-list" class="cart-items" style="display:none;"></div>
-
-      <div id="order-form" style="display:none;">
-        <div class="address-field">
-          <label class="address-label">Delivery address</label>
-          <input type="text" class="address-input" id="delivery-address" placeholder="E.g. 12 Bode Thomas St, Surulere">
-        </div>
+      <div id="cart-items" class="cart-items" style="display:none"></div>
+      <div id="order-form" style="display:none">
+        <label class="addr-label">Delivery address</label>
+        <input type="text" class="addr-input" id="delivery-addr" placeholder="E.g. 12 Bode Thomas St, Surulere">
         <div class="fee-breakdown">
-          <div class="fee-row"><span class="fee-label">Groceries subtotal</span><span class="fee-value" id="subtotal-display">₦0</span></div>
-          <div class="fee-row"><span class="fee-label">Shopping fee</span><span class="fee-value">₦800</span></div>
-          <div class="fee-row"><span class="fee-label">Service fee</span><span class="fee-value">₦200</span></div>
+          <div class="fee-row"><span class="fee-lbl">Groceries</span><span class="fee-val" id="subtotal-display">₦0</span></div>
+          <div class="fee-row"><span class="fee-lbl">Shopping fee</span><span class="fee-val">₦3,500</span></div>
+          <div class="fee-row"><span class="fee-lbl">Delivery fee</span><span class="fee-val">₦500</span></div>
           <hr class="fee-divider">
-          <div class="fee-total-row"><span class="fee-total-label">Total</span><span class="fee-total-value" id="total-display">₦1,000</span></div>
+          <div class="fee-total"><span class="fee-total-lbl">Total</span><span class="fee-total-val" id="total-display">₦4,000</span></div>
         </div>
         <button class="checkout-btn" onclick="openPayment()">Pay securely →</button>
-        <p class="checkout-note">Powered by Paystack. Your shopper is matched within 15 minutes.</p>
+        <p class="checkout-note">Powered by Paystack · Shopper matched within 15 min</p>
       </div>
     </div>
   </div>
+
 </div>
 
 <!-- AUTH MODAL -->
@@ -558,8 +320,8 @@ body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(
   <div class="auth-modal">
     <div class="auth-head">
       <button class="auth-x" onclick="closeAuth()">✕</button>
-      <h2>Join Gostall</h2>
-      <p>Create a free account to start adding items and placing orders.</p>
+      <h2>Create your account</h2>
+      <p>Sign up to start adding items and placing orders on Gostall.</p>
     </div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tab-signup" onclick="switchAuth('signup')">Create account</button>
@@ -567,158 +329,108 @@ body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(
     </div>
     <div class="auth-body">
 
-      <!-- SIGN UP -->
+      <!-- SIGN UP PANEL -->
       <div class="auth-panel active" id="panel-signup">
         <div class="auth-err" id="signup-err"></div>
         <div class="auth-row">
           <div class="auth-field">
-            <label class="auth-label">First name</label>
-            <input class="auth-input" type="text" id="signup-fname" placeholder="Ada">
+            <label class="auth-lbl">First name</label>
+            <input class="auth-input" type="text" id="s-fname" placeholder="Ada">
           </div>
           <div class="auth-field">
-            <label class="auth-label">Last name</label>
-            <input class="auth-input" type="text" id="signup-lname" placeholder="Obi">
+            <label class="auth-lbl">Last name</label>
+            <input class="auth-input" type="text" id="s-lname" placeholder="Obi">
           </div>
         </div>
         <div class="auth-field">
-          <label class="auth-label">Phone number</label>
-          <input class="auth-input" type="tel" id="signup-phone" placeholder="+234 800 000 0000">
+          <label class="auth-lbl">Phone number</label>
+          <input class="auth-input" type="tel" id="s-phone" placeholder="+234 800 000 0000">
         </div>
         <div class="auth-field">
-          <label class="auth-label">Email address</label>
-          <input class="auth-input" type="email" id="signup-email" placeholder="ada@email.com">
+          <label class="auth-lbl">Email address</label>
+          <input class="auth-input" type="email" id="s-email" placeholder="ada@email.com">
         </div>
         <div class="auth-field">
-          <label class="auth-label">Password</label>
-          <input class="auth-input" type="password" id="signup-password" placeholder="Min. 6 characters">
+          <label class="auth-lbl">Password</label>
+          <input class="auth-input" type="password" id="s-pass" placeholder="Min. 6 characters">
         </div>
-        <button class="auth-btn" onclick="doSignup()">Create account & continue →</button>
+        <button class="auth-submit" onclick="doSignup()">Create account & continue →</button>
         <div class="auth-divider">or</div>
         <button class="google-btn" onclick="doGoogle()">
-          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
           Continue with Google
         </button>
         <p class="auth-switch">Already have an account? <a onclick="switchAuth('login')">Sign in</a></p>
       </div>
 
-      <!-- SIGN IN -->
+      <!-- SIGN IN PANEL -->
       <div class="auth-panel" id="panel-login">
         <div class="auth-err" id="login-err"></div>
         <div class="auth-field">
-          <label class="auth-label">Email or phone</label>
-          <input class="auth-input" type="text" id="login-id" placeholder="ada@email.com or 08000000000">
+          <label class="auth-lbl">Email or phone</label>
+          <input class="auth-input" type="text" id="l-id" placeholder="ada@email.com or 08000000000">
         </div>
-        <div class="auth-field" style="margin-bottom:0.4rem;">
-          <label class="auth-label">Password</label>
-          <input class="auth-input" type="password" id="login-pw" placeholder="Your password">
+        <div class="auth-field" style="margin-bottom:.35rem">
+          <label class="auth-lbl">Password</label>
+          <input class="auth-input" type="password" id="l-pass" placeholder="Your password">
         </div>
-        <div style="text-align:right;margin-bottom:1rem;">
-          <a href="#" style="font-size:0.8rem;color:var(--lime-dark);font-weight:600;">Forgot password?</a>
+        <div style="text-align:right;margin-bottom:.95rem">
+          <a href="#" style="font-size:.79rem;color:var(--lime-dark);font-weight:600">Forgot password?</a>
         </div>
-        <button class="auth-btn" onclick="doLogin()">Sign in & continue →</button>
+        <button class="auth-submit" onclick="doLogin()">Sign in & continue →</button>
         <div class="auth-divider">or</div>
         <button class="google-btn" onclick="doGoogle()">
-          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
           Continue with Google
         </button>
         <p class="auth-switch">New to Gostall? <a onclick="switchAuth('signup')">Create an account</a></p>
       </div>
+
     </div>
   </div>
 </div>
 
 <!-- PAYMENT MODAL -->
-<div class="pay-overlay" id="pay-overlay">
+<div class="overlay" id="pay-overlay">
   <div class="pay-modal">
 
-    <div class="ps-success" id="ps-success">
+    <!-- SUCCESS STATE -->
+    <div class="pay-success" id="pay-success">
       <div class="success-check">✓</div>
-      <div class="success-title">Payment confirmed!</div>
-      <p class="success-sub">Your order is live. We're matching you with a shopper nearby — expect a notification within 15 minutes.</p>
+      <div class="success-title">Order confirmed!</div>
+      <p class="success-sub">A shopper has been notified and is heading to the market. A rider will be dispatched when your items are packed.</p>
       <div class="success-ref" id="success-ref">REF: GST-000000</div>
-      <div class="success-actions">
-        <a id="track-link" href="tracking.html" class="success-track-btn">Track my order →</a>
-        <button class="success-back-btn" onclick="closePayment(true)">Back to shop</button>
-      </div>
+      <a id="track-btn" href="tracking.html" class="success-track">Track my order →</a>
+      <button class="success-back" onclick="closePayment(true)">Back to shop</button>
     </div>
 
+    <!-- PAYMENT FORM -->
     <div id="pay-form">
-      <div class="ps-head">
+      <div class="pay-head">
         <div>
-          <div class="ps-merchant">Gostall Groceries</div>
-          <div class="ps-amount" id="ps-amount">₦0</div>
-          <div class="ps-sub" id="ps-sub">—</div>
+          <div class="pay-merchant">Gostall</div>
+          <div class="pay-amount" id="pay-amount">₦0</div>
+          <div class="pay-sub" id="pay-sub">—</div>
         </div>
-        <button class="ps-x" onclick="closePayment(false)">✕</button>
+        <button class="pay-x" onclick="closePayment(false)">✕</button>
       </div>
-      <div class="ps-secured"><span>🔒</span><span>Secured by</span><b>PAYSTACK</b></div>
-      <div class="ps-email-row">
-        <span style="color:var(--text-muted);font-size:0.9rem;">✉</span>
-        <input type="email" id="ps-email" placeholder="Enter your email address">
+      <div class="pay-secured">
+        <span>🔒</span><span>Secured by</span><b>PAYSTACK</b>
       </div>
-      <div class="ps-methods">
-        <button class="ps-method-tab active" onclick="switchPayMethod(this,'card')">💳 Card</button>
-        <button class="ps-method-tab" onclick="switchPayMethod(this,'transfer')">🏦 Bank Transfer</button>
-        <button class="ps-method-tab" onclick="switchPayMethod(this,'ussd')">📱 USSD</button>
-      </div>
-
-      <!-- CARD -->
-      <div class="ps-panel active" id="pay-card">
-        <div class="ps-field">
-          <label class="ps-label">Card number</label>
-          <input class="ps-input" type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)">
+      <div class="pay-body">
+        <div class="pay-field">
+          <label class="pay-lbl">Email address</label>
+          <input class="pay-input" type="email" id="pay-email" placeholder="Your email address">
         </div>
-        <div class="ps-row">
-          <div class="ps-field">
-            <label class="ps-label">Expiry</label>
-            <input class="ps-input" type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExpiry(this)">
-          </div>
-          <div class="ps-field">
-            <label class="ps-label">CVV</label>
-            <input class="ps-input" type="password" placeholder="•••" maxlength="3">
-          </div>
+        <div class="pay-field">
+          <label class="pay-lbl">Delivering to</label>
+          <input class="pay-input" id="pay-addr-display" disabled style="opacity:.65">
         </div>
-        <div class="ps-field">
-          <label class="ps-label">Cardholder name</label>
-          <input class="ps-input" type="text" placeholder="Name on card">
-        </div>
-        <button class="ps-pay-btn" onclick="processPayment()">Pay <span id="card-pay-amt"></span></button>
-      </div>
-
-      <!-- BANK TRANSFER -->
-      <div class="ps-panel" id="pay-transfer">
-        <div class="transfer-box">
-          <div class="transfer-bank">Wema Bank (ALAT)</div>
-          <div class="transfer-acct">0123 456 789</div>
-          <div class="transfer-name">GOSTALL / <span id="transfer-ref">GST-000000</span></div>
-          <button class="copy-btn" onclick="copyAcct()">Copy account number</button>
-        </div>
-        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.55;margin-bottom:0.8rem;">Transfer the exact amount to this one-time account. It expires in 30 minutes.</p>
-        <div class="transfer-timer">
-          <span>Account expires in</span>
-          <b id="transfer-timer">29:59</b>
-        </div>
-        <button class="transfer-confirm-btn" onclick="processPayment()">I've sent the money →</button>
-      </div>
-
-      <!-- USSD -->
-      <div class="ps-panel" id="pay-ussd">
-        <p style="font-size:0.81rem;color:var(--text-muted);line-height:1.55;margin-bottom:1rem;">Select your bank — dial the code on your phone to pay. No internet needed.</p>
-        <div class="ussd-grid">
-          <div class="ussd-bank" onclick="pickUSSD(this,'*737#')"><div class="ussd-bank-name">GTBank</div><div class="ussd-bank-code">*737#</div></div>
-          <div class="ussd-bank" onclick="pickUSSD(this,'*894#')"><div class="ussd-bank-name">Access Bank</div><div class="ussd-bank-code">*894#</div></div>
-          <div class="ussd-bank" onclick="pickUSSD(this,'*966#')"><div class="ussd-bank-name">Zenith Bank</div><div class="ussd-bank-code">*966#</div></div>
-          <div class="ussd-bank" onclick="pickUSSD(this,'*770#')"><div class="ussd-bank-name">First Bank</div><div class="ussd-bank-code">*770#</div></div>
-          <div class="ussd-bank" onclick="pickUSSD(this,'*322#')"><div class="ussd-bank-name">UBA</div><div class="ussd-bank-code">*322#</div></div>
-          <div class="ussd-bank" onclick="pickUSSD(this,'*901#')"><div class="ussd-bank-name">Stanbic IBTC</div><div class="ussd-bank-code">*901#</div></div>
-        </div>
-        <div class="ussd-dial" id="ussd-dial">
-          <span>Dial this on your phone</span>
-          <b id="ussd-code">*737#</b>
-        </div>
-        <button class="ps-pay-btn" onclick="processPayment()">I've completed USSD payment →</button>
+        <p class="pay-note">You'll be taken to Paystack's secure checkout to pay by card, bank transfer, or USSD. Your order is placed the moment payment confirms.</p>
+        <button class="pay-btn" onclick="launchPaystack()">Pay <span id="pay-btn-amt"></span> with Paystack →</button>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -726,62 +438,70 @@ body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(
 <div class="toast" id="toast"></div>
 
 <!-- FOOTER -->
-<footer id="gs-footer">
-  <div class="footer-top">
+<footer id="g-footer">
+  <div class="g-footer-grid">
     <div>
-      <span class="footer-logo-text">Gostall<span>.</span></span>
-      <p class="footer-tagline">Fresh groceries, fetched by people who live near you. Fast, transparent, community-powered.</p>
+      <span class="g-footer-logo">Gostall<span>.</span></span>
+      <p class="g-footer-tagline">Order from our catalogue. A shopper picks it fresh. A rider delivers to your door.</p>
     </div>
-    <div class="footer-col">
-      <h4>Platform</h4>
+    <div class="g-footer-col">
+      <h4>For customers</h4>
       <ul>
         <li><a href="shop.html">Shop groceries</a></li>
         <li><a href="tracking.html">Track your order</a></li>
         <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="index.html#earn">Earn as a shopper</a></li>
       </ul>
     </div>
-    <div class="footer-col">
+    <div class="g-footer-col">
+      <h4>Work with us</h4>
+      <ul>
+        <li><a href="join.html">Become a shopper</a></li>
+        <li><a href="join.html">Become a rider</a></li>
+      </ul>
+    </div>
+    <div class="g-footer-col">
       <h4>Company</h4>
       <ul>
-        <li><a href="#">About us</a></li>
-        <li><a href="#">Safety</a></li>
-        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="#">Terms of service</a></li>
-        <li><a href="#">Privacy policy</a></li>
-        <li><a href="#">Shopper agreement</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Privacy</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
+  <div class="g-footer-bottom">
     <p>© 2025 Gostall. Built for Nigerian markets.</p>
-    <div class="footer-badges">
-      <span class="footer-badge">Lagos, NG</span>
-      <span class="footer-badge">Paystack secured</span>
-      <span class="footer-badge">ID verified shoppers</span>
+    <div class="g-footer-badges">
+      <span class="g-footer-badge">Lagos, NG</span>
+      <span class="g-footer-badge">Paystack secured</span>
+      <span class="g-footer-badge">Verified shoppers & riders</span>
     </div>
   </div>
 </footer>
 
 <script>
-// ── CONSTANTS ──────────────────────────────────────────────────────────────
-const SHOPPING_FEE = 800;
-const SERVICE_FEE  = 200;
+// ─── CONFIG ──────────────────────────────────────────────────────────────────
+// 1. Create your Paystack account at https://paystack.com
+// 2. Get your PUBLIC key from Dashboard → Settings → API Keys & Webhooks
+// 3. Replace the value below (starts with pk_test_ for test mode, pk_live_ for live)
+const PAYSTACK_KEY = 'PASTE_YOUR_PAYSTACK_PUBLIC_KEY_HERE';
 
-// ── AUTH STATE ─────────────────────────────────────────────────────────────
+// Google Apps Script URL (optional — for saving signups to a Sheet)
+// See google-apps-script.gs for setup instructions
+const SHEET_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+// ─── FEES ────────────────────────────────────────────────────────────────────
+const SHOPPING_FEE = 3500;
+const DELIVERY_FEE = 500;
+
+// ─── AUTH STATE ───────────────────────────────────────────────────────────────
 let currentUser = JSON.parse(sessionStorage.getItem('gst_user') || 'null');
 let pendingItemId = null;
 
 function isLoggedIn() { return !!currentUser; }
 
 function openAuth(itemId) {
-  pendingItemId = itemId !== undefined ? itemId : null;
+  pendingItemId = (itemId !== undefined) ? itemId : null;
   document.getElementById('auth-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -789,8 +509,8 @@ function closeAuth() {
   document.getElementById('auth-overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
-document.getElementById('auth-overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+document.getElementById('auth-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeAuth();
 });
 
 function switchAuth(panel) {
@@ -802,57 +522,61 @@ function switchAuth(panel) {
 
 function showErr(id, msg) {
   const el = document.getElementById(id);
-  el.textContent = msg; el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 4000);
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 4500);
 }
 
 function doSignup() {
-  const fn   = document.getElementById('signup-fname').value.trim();
-  const ln   = document.getElementById('signup-lname').value.trim();
-  const ph   = document.getElementById('signup-phone').value.trim();
-  const em   = document.getElementById('signup-email').value.trim();
-  const pw   = document.getElementById('signup-password').value;
-  if (!fn || !ln)        return showErr('signup-err', 'Please enter your full name.');
-  if (!ph)               return showErr('signup-err', 'Phone number is required.');
+  const fn = document.getElementById('s-fname').value.trim();
+  const ln = document.getElementById('s-lname').value.trim();
+  const ph = document.getElementById('s-phone').value.trim();
+  const em = document.getElementById('s-email').value.trim();
+  const pw = document.getElementById('s-pass').value;
+  if (!fn || !ln) return showErr('signup-err', 'Please enter your full name.');
+  if (!ph)        return showErr('signup-err', 'Phone number is required.');
   if (!em.includes('@')) return showErr('signup-err', 'Enter a valid email address.');
   if (pw.length < 6)     return showErr('signup-err', 'Password must be at least 6 characters.');
-  authSuccess({ name: fn + ' ' + ln, firstName: fn, email: em, phone: ph });
+  // Save lead to Google Sheet (name, phone, email — never the password)
+  postToSheet({ action: 'signup', firstName: fn, lastName: ln, phone: ph, email: em });
+  authSuccess({ firstName: fn, name: fn + ' ' + ln, email: em, phone: ph });
 }
 
 function doLogin() {
-  const id = document.getElementById('login-id').value.trim();
-  const pw = document.getElementById('login-pw').value;
+  const id = document.getElementById('l-id').value.trim();
+  const pw = document.getElementById('l-pass').value;
   if (!id) return showErr('login-err', 'Enter your email or phone number.');
   if (!pw) return showErr('login-err', 'Please enter your password.');
-  const firstName = id.includes('@') ? id.split('@')[0] : id.slice(0, 6);
-  authSuccess({ name: firstName, firstName, email: id.includes('@') ? id : '', phone: !id.includes('@') ? id : '' });
+  const firstName = id.includes('@') ? id.split('@')[0] : id.slice(0, 8);
+  authSuccess({ firstName, name: firstName, email: id.includes('@') ? id : '', phone: !id.includes('@') ? id : '' });
 }
 
 function doGoogle() {
-  // Replace with real OAuth in production
-  authSuccess({ name: 'Google User', firstName: 'there', email: 'user@gmail.com', phone: '' });
+  // Wire to your real OAuth flow in production
+  authSuccess({ firstName: 'there', name: 'Google User', email: 'user@gmail.com', phone: '' });
 }
 
 function authSuccess(user) {
-  sessionStorage.setItem('gst_user', JSON.stringify(user));
   currentUser = user;
+  sessionStorage.setItem('gst_user', JSON.stringify(user));
   closeAuth();
-  updateUserNav();
+  updateUserChip();
   showToast('Welcome, ' + user.firstName + '! 👋');
   if (pendingItemId !== null) {
     const id = pendingItemId;
     pendingItemId = null;
-    setTimeout(() => addToCart(id), 150);
+    setTimeout(() => addItem(id, 1), 180);
   }
 }
 
-function updateUserNav() {
+function updateUserChip() {
   if (!currentUser) return;
   const area = document.getElementById('user-area');
-  if (area) {
-    const init = currentUser.firstName ? currentUser.firstName[0].toUpperCase() : '?';
-    area.innerHTML = '<div class="nav-user-chip" onclick="doSignout()" title="Sign out"><div class="nav-user-avatar">' + init + '</div>' + currentUser.firstName + '</div>';
-  }
+  if (!area) return;
+  const init = currentUser.firstName ? currentUser.firstName[0].toUpperCase() : '?';
+  area.innerHTML =
+    '<div class="user-chip" onclick="doSignout()" title="Sign out">' +
+    '<div class="user-av">' + init + '</div>' + currentUser.firstName + '</div>';
 }
 
 function doSignout() {
@@ -862,86 +586,105 @@ function doSignout() {
   cart = {};
   renderCart();
   filterItems();
-  document.getElementById('user-area').innerHTML = '';
+  const a = document.getElementById('user-area');
+  if (a) a.innerHTML = '';
   showToast('Signed out');
 }
 
-// ── CATALOGUE DATA ─────────────────────────────────────────────────────────
-const catalogue = [
-  { id:1,  cat:'Vegetables',      name:'Tomatoes',          unit:'Per basket (~1kg)', price:1200, emoji:'🍅', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&q=80' },
-  { id:2,  cat:'Vegetables',      name:'Red onions',        unit:'Per bag (~1kg)',    price:800,  emoji:'🧅', img:'https://images.unsplash.com/photo-1508747703725-719777637510?w=300&q=80' },
-  { id:3,  cat:'Vegetables',      name:'Fresh pepper',      unit:'Per wrap',          price:600,  emoji:'🌶️', img:'https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=300&q=80' },
-  { id:4,  cat:'Vegetables',      name:'Tatashe',           unit:'Per wrap',          price:700,  emoji:'🫑', img:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=300&q=80' },
-  { id:5,  cat:'Vegetables',      name:'Ugu leaves',        unit:'Per bunch',         price:400,  emoji:'🥬', img:'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=300&q=80' },
-  { id:6,  cat:'Vegetables',      name:'Okra',              unit:'Per wrap',          price:500,  emoji:'🫘', img:'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=300&q=80' },
-  { id:7,  cat:'Vegetables',      name:'Spinach',           unit:'Per bunch',         price:400,  emoji:'🌿', img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&q=80' },
-  { id:8,  cat:'Vegetables',      name:'Cabbage',           unit:'Per head',          price:900,  emoji:'🥦', img:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&q=80' },
-  { id:9,  cat:'Fruits',          name:'Plantain (ripe)',   unit:'Per finger (×5)',   price:700,  emoji:'🍌', img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&q=80' },
-  { id:10, cat:'Fruits',          name:'Watermelon',        unit:'Per piece (large)', price:2500, emoji:'🍉', img:'https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300&q=80' },
-  { id:11, cat:'Fruits',          name:'Pawpaw',            unit:'Per piece',         price:1000, emoji:'🍑', img:'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=300&q=80' },
-  { id:12, cat:'Fruits',          name:'Orange',            unit:'Per dozen',         price:900,  emoji:'🍊', img:'https://images.unsplash.com/photo-1547514701-42782101795e?w=300&q=80' },
-  { id:13, cat:'Fruits',          name:'Banana',            unit:'Per bunch',         price:800,  emoji:'🍌', img:'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=300&q=80' },
-  { id:14, cat:'Proteins',        name:'Chicken (whole)',   unit:'Per bird (~1.5kg)', price:6500, emoji:'🍗', img:'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&q=80' },
-  { id:15, cat:'Proteins',        name:'Beef (boneless)',   unit:'Per kg',            price:5000, emoji:'🥩', img:'https://images.unsplash.com/photo-1603048297172-c92544798d5a?w=300&q=80' },
-  { id:16, cat:'Proteins',        name:'Tilapia fish',      unit:'Per piece (~500g)', price:2000, emoji:'🐟', img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=300&q=80' },
-  { id:17, cat:'Proteins',        name:'Catfish (fresh)',   unit:'Per piece (~1kg)',  price:3500, emoji:'🐠', img:'https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?w=300&q=80' },
-  { id:18, cat:'Proteins',        name:'Turkey parts',      unit:'Per kg',            price:5500, emoji:'🦃', img:'https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=300&q=80' },
-  { id:19, cat:'Proteins',        name:'Stockfish',         unit:'Per medium piece',  price:2500, emoji:'🐡', img:'https://images.unsplash.com/photo-1559847844-5315695dadae?w=300&q=80' },
-  { id:20, cat:'Proteins',        name:'Eggs',              unit:'Per crate (30)',    price:3200, emoji:'🥚', img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&q=80' },
-  { id:21, cat:'Grains & Staples',name:'Parboiled rice',    unit:'Per 5kg bag',       price:8500, emoji:'🍚', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80' },
-  { id:22, cat:'Grains & Staples',name:'Semolina',          unit:'Per 2kg pack',      price:2800, emoji:'🌾', img:'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&q=80' },
-  { id:23, cat:'Grains & Staples',name:'Garri (yellow)',    unit:'Per 5kg bag',       price:4500, emoji:'🫙', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&q=80' },
-  { id:24, cat:'Grains & Staples',name:'Beans (honey)',     unit:'Per 2kg bag',       price:3500, emoji:'🫘', img:'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=300&q=80' },
-  { id:25, cat:'Grains & Staples',name:'Oat meal',          unit:'Per 500g pack',     price:2200, emoji:'🥣', img:'https://images.unsplash.com/photo-1504627298434-2922f63e9655?w=300&q=80' },
-  { id:26, cat:'Grains & Staples',name:'Yam tuber',         unit:'Per tuber (large)', price:2500, emoji:'🍠', img:'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=300&q=80' },
-  { id:27, cat:'Dairy & Eggs',    name:'Peak milk (tin)',   unit:'Per 170g tin',      price:1100, emoji:'🥛', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80' },
-  { id:28, cat:'Dairy & Eggs',    name:'Butter (Blueband)', unit:'Per 500g tub',      price:2200, emoji:'🧈', img:'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=300&q=80' },
-  { id:29, cat:'Dairy & Eggs',    name:'Yoghurt (Fanyogo)', unit:'Per 200ml cup',     price:400,  emoji:'🍦', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80' },
-  { id:30, cat:'Dairy & Eggs',    name:'Cheese slices',     unit:'Per pack (10)',     price:2800, emoji:'🧀', img:'https://images.unsplash.com/photo-1552767059-ce182ead6c1b?w=300&q=80' },
-  { id:31, cat:'Pantry',          name:'Palm oil',          unit:'Per 1 litre',       price:1800, emoji:'🫙', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80' },
-  { id:32, cat:'Pantry',          name:'Vegetable oil',     unit:'Per 1 litre',       price:2200, emoji:'🫗', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80' },
-  { id:33, cat:'Pantry',          name:'Maggi cubes',       unit:'Per pack (50)',     price:700,  emoji:'🧂', img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&q=80' },
-  { id:34, cat:'Pantry',          name:'Tomato paste',      unit:'Per 400g tin',      price:900,  emoji:'🥫', img:'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=300&q=80' },
-  { id:35, cat:'Pantry',          name:'Crayfish (ground)', unit:'Per 100g wrap',     price:600,  emoji:'🦐', img:'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=300&q=80' },
-  { id:36, cat:'Pantry',          name:'Curry powder',      unit:'Per 100g pack',     price:500,  emoji:'🌿', img:'https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=300&q=80' },
-  { id:37, cat:'Pantry',          name:'Salt (iodised)',    unit:'Per 500g pack',     price:400,  emoji:'🧂', img:'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=300&q=80' },
-  { id:38, cat:'Drinks',          name:'Bottled water',     unit:'Per 75cl bottle',   price:300,  emoji:'💧', img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80' },
-  { id:39, cat:'Drinks',          name:'Malt drink',        unit:'Per 33cl bottle',   price:500,  emoji:'🍺', img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=300&q=80' },
-  { id:40, cat:'Drinks',          name:'Juice (Five Alive)',unit:'Per 50cl pack',     price:700,  emoji:'🍹', img:'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=300&q=80' },
-  { id:41, cat:'Drinks',          name:'Chapman mix',       unit:'Per 35cl bottle',   price:600,  emoji:'🥤', img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=300&q=80' },
-  { id:42, cat:'Drinks',          name:'Zobo (chilled)',    unit:'Per 50cl bottle',   price:500,  emoji:'🫗', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80' },
-];
-
-// ── CART ───────────────────────────────────────────────────────────────────
-let cart = {};
-let activeCategory = 'all';
-
-function fmt(n) { return '₦' + n.toLocaleString('en-NG'); }
-
-// THE AUTH GATE — fires before any add
-function changeQty(id, delta) {
-  if (!isLoggedIn() && delta > 0) { openAuth(id); return; }
-  addToCart(id, delta);
+// ─── GOOGLE SHEET ─────────────────────────────────────────────────────────────
+function postToSheet(data) {
+  if (!SHEET_URL || SHEET_URL.includes('PASTE_YOUR')) return;
+  fetch(SHEET_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(data)
+  }).catch(() => {});
 }
 
-function addToCart(id, delta) {
-  if (delta === undefined) delta = 1;
-  const item = catalogue.find(i => i.id === id);
+// ─── CATALOGUE ────────────────────────────────────────────────────────────────
+const CATALOGUE = [
+  { id:1,  cat:'Vegetables',       name:'Tomatoes',           unit:'Per basket (~1kg)', price:1200, emoji:'🍅', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&q=80' },
+  { id:2,  cat:'Vegetables',       name:'Red onions',         unit:'Per bag (~1kg)',    price:800,  emoji:'🧅', img:'https://images.unsplash.com/photo-1508747703725-719777637510?w=300&q=80' },
+  { id:3,  cat:'Vegetables',       name:'Fresh pepper',       unit:'Per wrap',          price:600,  emoji:'🌶️', img:'https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=300&q=80' },
+  { id:4,  cat:'Vegetables',       name:'Tatashe',            unit:'Per wrap',          price:700,  emoji:'🫑', img:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=300&q=80' },
+  { id:5,  cat:'Vegetables',       name:'Ugu leaves',         unit:'Per bunch',         price:400,  emoji:'🥬', img:'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=300&q=80' },
+  { id:6,  cat:'Vegetables',       name:'Okra',               unit:'Per wrap',          price:500,  emoji:'🫘', img:'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=300&q=80' },
+  { id:7,  cat:'Vegetables',       name:'Spinach',            unit:'Per bunch',         price:400,  emoji:'🌿', img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&q=80' },
+  { id:8,  cat:'Vegetables',       name:'Cabbage',            unit:'Per head',          price:900,  emoji:'🥦', img:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&q=80' },
+  { id:9,  cat:'Fruits',           name:'Plantain (ripe)',    unit:'Per finger (×5)',   price:700,  emoji:'🍌', img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&q=80' },
+  { id:10, cat:'Fruits',           name:'Watermelon',         unit:'Per piece (large)', price:2500, emoji:'🍉', img:'https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300&q=80' },
+  { id:11, cat:'Fruits',           name:'Pawpaw',             unit:'Per piece',         price:1000, emoji:'🍑', img:'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=300&q=80' },
+  { id:12, cat:'Fruits',           name:'Orange',             unit:'Per dozen',         price:900,  emoji:'🍊', img:'https://images.unsplash.com/photo-1547514701-42782101795e?w=300&q=80' },
+  { id:13, cat:'Fruits',           name:'Banana',             unit:'Per bunch',         price:800,  emoji:'🍌', img:'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=300&q=80' },
+  { id:14, cat:'Proteins',         name:'Chicken (whole)',    unit:'Per bird (~1.5kg)', price:6500, emoji:'🍗', img:'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&q=80' },
+  { id:15, cat:'Proteins',         name:'Beef (boneless)',    unit:'Per kg',            price:5000, emoji:'🥩', img:'https://images.unsplash.com/photo-1603048297172-c92544798d5a?w=300&q=80' },
+  { id:16, cat:'Proteins',         name:'Tilapia fish',       unit:'Per piece (~500g)', price:2000, emoji:'🐟', img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=300&q=80' },
+  { id:17, cat:'Proteins',         name:'Catfish (fresh)',    unit:'Per piece (~1kg)',  price:3500, emoji:'🐠', img:'https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?w=300&q=80' },
+  { id:18, cat:'Proteins',         name:'Turkey parts',       unit:'Per kg',            price:5500, emoji:'🦃', img:'https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=300&q=80' },
+  { id:19, cat:'Proteins',         name:'Stockfish',          unit:'Per medium piece',  price:2500, emoji:'🐡', img:'https://images.unsplash.com/photo-1559847844-5315695dadae?w=300&q=80' },
+  { id:20, cat:'Proteins',         name:'Eggs',               unit:'Per crate (30)',    price:3200, emoji:'🥚', img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&q=80' },
+  { id:21, cat:'Grains & Staples', name:'Parboiled rice',     unit:'Per 5kg bag',       price:8500, emoji:'🍚', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80' },
+  { id:22, cat:'Grains & Staples', name:'Semolina',           unit:'Per 2kg pack',      price:2800, emoji:'🌾', img:'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&q=80' },
+  { id:23, cat:'Grains & Staples', name:'Garri (yellow)',     unit:'Per 5kg bag',       price:4500, emoji:'🫙', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&q=80' },
+  { id:24, cat:'Grains & Staples', name:'Beans (honey)',      unit:'Per 2kg bag',       price:3500, emoji:'🫘', img:'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=300&q=80' },
+  { id:25, cat:'Grains & Staples', name:'Oat meal',           unit:'Per 500g pack',     price:2200, emoji:'🥣', img:'https://images.unsplash.com/photo-1504627298434-2922f63e9655?w=300&q=80' },
+  { id:26, cat:'Grains & Staples', name:'Yam tuber',          unit:'Per tuber (large)', price:2500, emoji:'🍠', img:'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=300&q=80' },
+  { id:27, cat:'Dairy & Eggs',     name:'Peak milk (tin)',    unit:'Per 170g tin',      price:1100, emoji:'🥛', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80' },
+  { id:28, cat:'Dairy & Eggs',     name:'Butter (Blueband)',  unit:'Per 500g tub',      price:2200, emoji:'🧈', img:'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=300&q=80' },
+  { id:29, cat:'Dairy & Eggs',     name:'Yoghurt (Fanyogo)',  unit:'Per 200ml cup',     price:400,  emoji:'🍦', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80' },
+  { id:30, cat:'Dairy & Eggs',     name:'Cheese slices',      unit:'Per pack (10)',     price:2800, emoji:'🧀', img:'https://images.unsplash.com/photo-1552767059-ce182ead6c1b?w=300&q=80' },
+  { id:31, cat:'Pantry',           name:'Palm oil',           unit:'Per 1 litre',       price:1800, emoji:'🫙', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80' },
+  { id:32, cat:'Pantry',           name:'Vegetable oil',      unit:'Per 1 litre',       price:2200, emoji:'🫗', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80' },
+  { id:33, cat:'Pantry',           name:'Maggi cubes',        unit:'Per pack (50)',     price:700,  emoji:'🧂', img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&q=80' },
+  { id:34, cat:'Pantry',           name:'Tomato paste',       unit:'Per 400g tin',      price:900,  emoji:'🥫', img:'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=300&q=80' },
+  { id:35, cat:'Pantry',           name:'Crayfish (ground)',  unit:'Per 100g wrap',     price:600,  emoji:'🦐', img:'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=300&q=80' },
+  { id:36, cat:'Pantry',           name:'Curry powder',       unit:'Per 100g pack',     price:500,  emoji:'🌿', img:'https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=300&q=80' },
+  { id:37, cat:'Pantry',           name:'Salt (iodised)',     unit:'Per 500g pack',     price:400,  emoji:'🧂', img:'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=300&q=80' },
+  { id:38, cat:'Drinks',           name:'Bottled water',      unit:'Per 75cl bottle',   price:300,  emoji:'💧', img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80' },
+  { id:39, cat:'Drinks',           name:'Malt drink',         unit:'Per 33cl bottle',   price:500,  emoji:'🍺', img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=300&q=80' },
+  { id:40, cat:'Drinks',           name:'Juice (Five Alive)', unit:'Per 50cl pack',     price:700,  emoji:'🍹', img:'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=300&q=80' },
+  { id:41, cat:'Drinks',           name:'Chapman mix',        unit:'Per 35cl bottle',   price:600,  emoji:'🥤', img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=300&q=80' },
+  { id:42, cat:'Drinks',           name:'Zobo (chilled)',     unit:'Per 50cl bottle',   price:500,  emoji:'🫗', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80' },
+];
+
+const CAT_LABELS = {
+  'Vegetables':'🥦 Vegetables','Fruits':'🍎 Fruits','Proteins':'🥩 Proteins',
+  'Grains & Staples':'🌾 Grains & Staples','Dairy & Eggs':'🥚 Dairy & Eggs',
+  'Pantry':'🫙 Pantry','Drinks':'🥤 Drinks'
+};
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+let cart = {};
+let activeCat = 'all';
+
+function fmt(n) { return '₦' + Number(n).toLocaleString('en-NG'); }
+
+// AUTH GATE: called by every + Add button
+function changeQty(id, delta) {
+  if (!isLoggedIn() && delta > 0) { openAuth(id); return; }
+  addItem(id, delta);
+}
+
+function addItem(id, delta) {
+  const item = CATALOGUE.find(i => i.id === id);
   if (!item) return;
   if (!cart[id]) cart[id] = { ...item, qty: 0 };
   cart[id].qty = Math.max(0, cart[id].qty + delta);
   if (cart[id].qty === 0) delete cart[id];
-  updateCardControls(id);
+  updateCtrl(id);
   renderCart();
 }
 
-function updateCardControls(id) {
+function updateCtrl(id) {
   const ctrl = document.getElementById('ctrl-' + id);
   const card = document.getElementById('card-' + id);
   if (!ctrl) return;
   const qty = cart[id] ? cart[id].qty : 0;
   if (qty > 0) {
-    ctrl.innerHTML = '<button class="qty-btn" onclick="changeQty(' + id + ',-1)">−</button><span class="qty-display">' + qty + '</span><button class="qty-btn" onclick="changeQty(' + id + ',1)">+</button>';
+    ctrl.innerHTML =
+      '<button class="qty-btn" onclick="changeQty(' + id + ',-1)">−</button>' +
+      '<span class="qty-num">' + qty + '</span>' +
+      '<button class="qty-btn" onclick="changeQty(' + id + ',1)">+</button>';
     card && card.classList.add('in-cart');
   } else {
     ctrl.innerHTML = '<button class="qty-btn add-btn" onclick="changeQty(' + id + ',1)">+ Add</button>';
@@ -952,32 +695,38 @@ function updateCardControls(id) {
 function renderCart() {
   const items = Object.values(cart);
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const total = subtotal + SHOPPING_FEE + SERVICE_FEE;
+  const total = subtotal + SHOPPING_FEE + DELIVERY_FEE;
   const count = items.reduce((s, i) => s + i.qty, 0);
 
-  document.getElementById('nav-cart-count').textContent = count;
+  document.getElementById('cart-count').textContent = count;
   document.getElementById('panel-count').textContent = count + (count === 1 ? ' item' : ' items');
 
-  const emptyEl  = document.getElementById('empty-cart');
-  const listEl   = document.getElementById('cart-items-list');
-  const formEl   = document.getElementById('order-form');
+  const emptyEl = document.getElementById('empty-cart');
+  const listEl  = document.getElementById('cart-items');
+  const formEl  = document.getElementById('order-form');
 
-  if (items.length === 0) {
+  if (!items.length) {
     emptyEl.style.display = 'block';
-    listEl.style.display = 'none';
-    formEl.style.display = 'none';
+    listEl.style.display  = 'none';
+    formEl.style.display  = 'none';
     return;
   }
-
   emptyEl.style.display = 'none';
-  listEl.style.display = 'block';
-  formEl.style.display = 'block';
+  listEl.style.display  = 'block';
+  formEl.style.display  = 'block';
 
   listEl.innerHTML = items.map(i => {
     const thumb = i.img
       ? '<img class="cart-thumb" src="' + i.img + '" alt="' + i.name + '">'
-      : '<div class="cart-thumb-emoji">' + i.emoji + '</div>';
-    return '<div class="cart-item">' + thumb + '<div class="cart-item-info"><div class="cart-item-name">' + i.name + '</div><div class="cart-item-qty">×' + i.qty + ' · ' + fmt(i.price) + ' each</div></div><span class="cart-item-price">' + fmt(i.price * i.qty) + '</span><button class="cart-item-remove" onclick="removeItem(' + i.id + ')">✕</button></div>';
+      : '<div class="cart-thumb-ph">' + i.emoji + '</div>';
+    return '<div class="cart-item">' + thumb +
+      '<div class="cart-info">' +
+        '<div class="cart-item-name">' + i.name + '</div>' +
+        '<div class="cart-item-qty">×' + i.qty + ' · ' + fmt(i.price) + ' each</div>' +
+      '</div>' +
+      '<span class="cart-item-price">' + fmt(i.price * i.qty) + '</span>' +
+      '<button class="cart-remove" onclick="removeItem(' + i.id + ')">✕</button>' +
+    '</div>';
   }).join('');
 
   document.getElementById('subtotal-display').textContent = fmt(subtotal);
@@ -986,50 +735,49 @@ function renderCart() {
 
 function removeItem(id) {
   delete cart[id];
-  updateCardControls(id);
+  updateCtrl(id);
   renderCart();
   showToast('Item removed');
 }
 
-// ── CATALOGUE RENDER ───────────────────────────────────────────────────────
-const CAT_LABELS = {
-  'Vegetables':      '🥦 Vegetables',
-  'Fruits':          '🍎 Fruits',
-  'Proteins':        '🥩 Proteins',
-  'Grains & Staples':'🌾 Grains & Staples',
-  'Dairy & Eggs':    '🥚 Dairy & Eggs',
-  'Pantry':          '🫙 Pantry',
-  'Drinks':          '🥤 Drinks',
-};
-
+// ─── CATALOGUE RENDER ─────────────────────────────────────────────────────────
 function renderCatalogue(items) {
-  const container = document.getElementById('catalogue');
-  container.innerHTML = '';
-  document.getElementById('no-results').style.display = items.length === 0 ? 'block' : 'none';
+  const wrap = document.getElementById('catalogue');
+  wrap.innerHTML = '';
+  const noRes = document.getElementById('no-results');
+  noRes.style.display = items.length ? 'none' : 'block';
   if (!items.length) return;
 
   const cats = [...new Set(items.map(i => i.cat))];
   cats.forEach(cat => {
     const block = document.createElement('div');
-    block.className = 'category-block';
-    block.innerHTML = '<h2 class="cat-heading">' + (CAT_LABELS[cat] || cat) + '</h2><div class="items-grid" id="grid-' + cat.replace(/\s/g,'-') + '"></div>';
-    container.appendChild(block);
+    block.className = 'cat-block';
+    block.innerHTML = '<h2 class="cat-heading">' + (CAT_LABELS[cat] || cat) + '</h2>' +
+                      '<div class="items-grid" id="grid-' + cat.replace(/\s|&/g, '-') + '"></div>';
+    wrap.appendChild(block);
 
     const grid = block.querySelector('.items-grid');
     items.filter(i => i.cat === cat).forEach(item => {
       const inCart = cart[item.id] && cart[item.id].qty > 0;
-      const qty = inCart ? cart[item.id].qty : 0;
+      const qty    = inCart ? cart[item.id].qty : 0;
       const imgHtml = item.img
         ? '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy">'
-        : '<span class="item-img-placeholder">' + item.emoji + '</span>';
+        : '<span class="item-img-ph">' + item.emoji + '</span>';
       const ctrlHtml = inCart
-        ? '<button class="qty-btn" onclick="changeQty(' + item.id + ',-1)">−</button><span class="qty-display">' + qty + '</span><button class="qty-btn" onclick="changeQty(' + item.id + ',1)">+</button>'
+        ? '<button class="qty-btn" onclick="changeQty(' + item.id + ',-1)">−</button><span class="qty-num">' + qty + '</span><button class="qty-btn" onclick="changeQty(' + item.id + ',1)">+</button>'
         : '<button class="qty-btn add-btn" onclick="changeQty(' + item.id + ',1)">+ Add</button>';
 
       const card = document.createElement('div');
       card.className = 'item-card' + (inCart ? ' in-cart' : '');
       card.id = 'card-' + item.id;
-      card.innerHTML = '<div class="item-img-wrap">' + imgHtml + '</div><div class="item-card-body"><div class="item-name">' + item.name + '</div><div class="item-unit">' + item.unit + '</div><div class="item-price">' + fmt(item.price) + '</div><div class="item-controls" id="ctrl-' + item.id + '">' + ctrlHtml + '</div></div>';
+      card.innerHTML =
+        '<div class="item-img">' + imgHtml + '</div>' +
+        '<div class="item-body">' +
+          '<div class="item-name">' + item.name + '</div>' +
+          '<div class="item-unit">' + item.unit + '</div>' +
+          '<div class="item-price">' + fmt(item.price) + '</div>' +
+          '<div class="item-ctrl" id="ctrl-' + item.id + '">' + ctrlHtml + '</div>' +
+        '</div>';
       grid.appendChild(card);
     });
   });
@@ -1038,14 +786,14 @@ function renderCatalogue(items) {
 function filterCat(btn, cat) {
   document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
   btn.classList.add('active');
-  activeCategory = cat;
+  activeCat = cat;
   filterItems();
 }
 
 function filterItems() {
   const q = document.getElementById('search-input').value.toLowerCase().trim();
-  let filtered = catalogue;
-  if (activeCategory !== 'all') filtered = filtered.filter(i => i.cat === activeCategory);
+  let filtered = CATALOGUE;
+  if (activeCat !== 'all') filtered = filtered.filter(i => i.cat === activeCat);
   if (q) filtered = filtered.filter(i => i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q));
   renderCatalogue(filtered);
 }
@@ -1054,107 +802,130 @@ function toggleMobileCart() {
   document.getElementById('order-panel').classList.toggle('expanded');
 }
 
-// ── PAYMENT ────────────────────────────────────────────────────────────────
+// ─── PAYMENT ──────────────────────────────────────────────────────────────────
 let orderRef = '';
-let timerInterval = null;
 
-function genRef() { return 'GST-' + Math.random().toString(36).substr(2,6).toUpperCase(); }
+function genRef() { return 'GST-' + Math.random().toString(36).substr(2, 6).toUpperCase(); }
 
 function openPayment() {
-  const address = document.getElementById('delivery-address').value.trim();
-  if (!address) { document.getElementById('delivery-address').focus(); showToast('Please enter your delivery address'); return; }
+  const addr = document.getElementById('delivery-addr').value.trim();
+  if (!addr) { document.getElementById('delivery-addr').focus(); showToast('Please enter your delivery address'); return; }
 
-  const items = Object.values(cart);
-  const subtotal = items.reduce((s,i) => s + i.price * i.qty, 0);
-  const total = subtotal + SHOPPING_FEE + SERVICE_FEE;
+  const items    = Object.values(cart);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const total    = subtotal + SHOPPING_FEE + DELIVERY_FEE;
 
   orderRef = genRef();
-  document.getElementById('ps-amount').textContent = fmt(total);
-  document.getElementById('ps-sub').textContent = fmt(subtotal) + ' groceries + ' + fmt(SHOPPING_FEE) + ' shopping + ' + fmt(SERVICE_FEE) + ' service';
-  document.getElementById('card-pay-amt').textContent = fmt(total);
-  document.getElementById('transfer-ref').textContent = orderRef;
+  document.getElementById('pay-amount').textContent = fmt(total);
+  document.getElementById('pay-sub').textContent =
+    fmt(subtotal) + ' groceries + ' + fmt(SHOPPING_FEE) + ' shopping + ' + fmt(DELIVERY_FEE) + ' delivery';
+  document.getElementById('pay-btn-amt').textContent = fmt(total);
+  document.getElementById('pay-addr-display').value = addr;
   document.getElementById('success-ref').textContent = 'REF: ' + orderRef;
-  document.getElementById('track-link').href = 'tracking.html?ref=' + orderRef;
+  document.getElementById('track-btn').href = 'tracking.html?ref=' + orderRef;
 
-  // Pre-fill email from logged-in user
-  if (currentUser && currentUser.email) document.getElementById('ps-email').value = currentUser.email;
+  if (currentUser && currentUser.email) document.getElementById('pay-email').value = currentUser.email;
 
-  document.getElementById('ps-success').classList.remove('show');
+  document.getElementById('pay-success').classList.remove('show');
   document.getElementById('pay-form').style.display = 'block';
   document.getElementById('pay-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  startTimer();
 }
 
-function closePayment(success) {
+function closePayment(clearCart) {
   document.getElementById('pay-overlay').classList.remove('open');
   document.body.style.overflow = '';
-  if (timerInterval) clearInterval(timerInterval);
-  if (success) {
+  if (clearCart) {
     cart = {};
     renderCart();
     filterItems();
-    sessionStorage.setItem('gst_last_ref', orderRef);
-    sessionStorage.setItem('gst_last_address', document.getElementById('delivery-address').value.trim());
     showToast('Order confirmed! 🎉');
   }
 }
 
-function switchPayMethod(btn, method) {
-  document.querySelectorAll('.ps-method-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.ps-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('pay-' + method).classList.add('active');
+document.getElementById('pay-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closePayment(false);
+});
+
+function launchPaystack() {
+  const email = document.getElementById('pay-email').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('pay-email').focus();
+    showToast('Please enter a valid email address');
+    return;
+  }
+
+  if (!PAYSTACK_KEY || PAYSTACK_KEY.includes('PASTE_YOUR')) {
+    // Dev mode — simulate success so you can test the full flow
+    console.warn('Paystack key not set. Running in dev-simulation mode.');
+    onPaymentConfirmed({ reference: 'SIM-' + orderRef });
+    return;
+  }
+
+  const items    = Object.values(cart);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const total    = subtotal + SHOPPING_FEE + DELIVERY_FEE;
+  const addr     = document.getElementById('delivery-addr').value.trim();
+
+  PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: email,
+    amount: total * 100,   // Paystack expects kobo
+    currency: 'NGN',
+    ref: orderRef,
+    metadata: {
+      custom_fields: [
+        { display_name: 'Delivery Address', variable_name: 'delivery_address', value: addr },
+        { display_name: 'Order Ref',        variable_name: 'order_ref',        value: orderRef }
+      ]
+    },
+    callback: function(response) {
+      onPaymentConfirmed(response);
+    },
+    onClose: function() {
+      showToast('Payment window closed');
+    }
+  }).openIframe();
 }
 
-function fmtCard(input) {
-  let v = input.value.replace(/\D/g,'').substr(0,16);
-  input.value = v.replace(/(\d{4})(?=\d)/g,'$1 ');
-}
-function fmtExpiry(input) {
-  let v = input.value.replace(/\D/g,'').substr(0,4);
-  if (v.length > 2) v = v.substr(0,2) + ' / ' + v.substr(2);
-  input.value = v;
-}
-function copyAcct() {
-  navigator.clipboard.writeText('0123456789').then(() => showToast('Account number copied!'));
-}
-function startTimer() {
-  if (timerInterval) clearInterval(timerInterval);
-  let s = 29*60+59;
-  const el = document.getElementById('transfer-timer');
-  timerInterval = setInterval(() => {
-    if (s <= 0) { clearInterval(timerInterval); el.textContent = 'Expired'; return; }
-    s--;
-    el.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
-  }, 1000);
-}
-function pickUSSD(btn, code) {
-  document.querySelectorAll('.ussd-bank').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  document.getElementById('ussd-code').textContent = code;
-  document.getElementById('ussd-dial').classList.add('show');
-}
-function processPayment() {
-  const email = document.getElementById('ps-email').value.trim();
-  if (!email || !email.includes('@')) { document.getElementById('ps-email').focus(); showToast('Please enter a valid email'); return; }
+function onPaymentConfirmed(response) {
+  // Show success screen
   document.getElementById('pay-form').style.display = 'none';
-  document.getElementById('ps-success').classList.add('show');
-  if (timerInterval) clearInterval(timerInterval);
+  document.getElementById('pay-success').classList.add('show');
+
+  // Save order ref for tracking page
   sessionStorage.setItem('gst_last_ref', orderRef);
+  sessionStorage.setItem('gst_last_addr', document.getElementById('delivery-addr').value.trim());
+
+  // Log order to Google Sheet
+  const items    = Object.values(cart);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  postToSheet({
+    action: 'saveOrder',
+    ref: orderRef,
+    email: document.getElementById('pay-email').value.trim(),
+    items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+    subtotal: subtotal,
+    shoppingFee: SHOPPING_FEE,
+    deliveryFee: DELIVERY_FEE,
+    total: subtotal + SHOPPING_FEE + DELIVERY_FEE,
+    address: document.getElementById('delivery-addr').value.trim(),
+    paystackRef: response.reference
+  });
 }
 
-// ── TOAST ──────────────────────────────────────────────────────────────────
+// ─── TOAST ────────────────────────────────────────────────────────────────────
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2400);
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// ── INIT ───────────────────────────────────────────────────────────────────
-renderCatalogue(catalogue);
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderCatalogue(CATALOGUE);
 renderCart();
-if (currentUser) updateUserNav();
+if (currentUser) updateUserChip();
 </script>
 </body>
 </html>

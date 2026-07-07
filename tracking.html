@@ -8,630 +8,335 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --green-deep: #1A3A2A;
-  --green-mid:  #2A5240;
-  --lime:       #B5E550;
-  --lime-dark:  #8DB83A;
-  --cream:      #FAF7F0;
-  --sage-light: #E8F2E3;
-  --sage:       #D4E8D0;
-  --charcoal:   #1C1C1C;
-  --text-muted: #5A6B62;
-  --text-mid:   #3A4A40;
-  --border:     rgba(26,58,42,0.12);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
-
-.tracking-page {
-  min-height: 100vh;
-  padding: 7rem 5% 4rem;
-  max-width: 680px;
-  margin: 0 auto;
-}
-
-/* SEARCH BAR */
-.ref-search {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 1.8rem;
-  margin-bottom: 2rem;
-}
-.ref-search h1 {
-  font-family: 'Fraunces', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--green-deep);
-  margin-bottom: 0.4rem;
-  letter-spacing: -0.025em;
-}
-.ref-search p {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-bottom: 1.3rem;
-  line-height: 1.5;
-}
-.ref-input-row {
-  display: flex;
-  gap: 0.7rem;
-}
-.ref-input {
-  flex: 1;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0.75rem 1rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.95rem;
-  color: var(--charcoal);
-  background: var(--cream);
-  outline: none;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition: border-color 0.2s;
-}
-.ref-input:focus { border-color: var(--lime-dark); }
-.ref-input::placeholder { text-transform: none; letter-spacing: normal; color: var(--text-muted); }
-.track-btn {
-  background: var(--green-deep);
-  color: var(--cream);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.75rem 1.4rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 0.15s;
-  white-space: nowrap;
-}
-.track-btn:hover { background: var(--green-mid); }
-
-/* RESULT AREA */
-.tracking-result { display: none; }
-.tracking-result.show { display: block; }
-
-/* ORDER SUMMARY CARD */
-.order-summary-card {
-  background: var(--green-deep);
-  border-radius: 20px;
-  padding: 1.5rem 1.8rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.order-ref-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(250,247,240,0.4);
-  margin-bottom: 0.3rem;
-}
-.order-ref-val {
-  font-family: 'Fraunces', serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--lime);
-  letter-spacing: 0.06em;
-}
-.order-meta {
-  font-size: 0.82rem;
-  color: rgba(250,247,240,0.5);
-  margin-top: 0.5rem;
-  line-height: 1.6;
-}
-.order-status-pill {
-  background: rgba(181,229,80,0.15);
-  border: 1px solid rgba(181,229,80,0.35);
-  color: var(--lime);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.35rem 0.9rem;
-  border-radius: 50px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  align-self: flex-start;
-}
-
-/* PROGRESS TRACKER */
-.progress-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 1.8rem;
-  margin-bottom: 1.5rem;
-}
-.progress-card h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--green-deep);
-  margin-bottom: 1.5rem;
-}
-.steps-track { position: relative; }
-.step-row {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0;
-  position: relative;
-}
-.step-row:not(:last-child) .step-dot-col::after {
-  content: '';
-  position: absolute;
-  top: 28px;
-  left: 11px;
-  width: 2px;
-  height: calc(100% + 1px);
-  background: var(--border);
-}
-.step-row.done .step-dot-col::after { background: var(--lime-dark); }
-.step-row.active .step-dot-col::after { background: linear-gradient(to bottom, var(--lime-dark), var(--border)); }
-
-.step-dot-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  width: 24px;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-.step-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.65rem;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  transition: all 0.3s;
-}
-.step-row.done .step-dot {
-  background: var(--lime-dark);
-  border-color: var(--lime-dark);
-  color: white;
-  font-size: 0.75rem;
-}
-.step-row.active .step-dot {
-  background: var(--green-deep);
-  border-color: var(--green-deep);
-  animation: pulse-step 1.8s ease-in-out infinite;
-}
-@keyframes pulse-step {
-  0%,100% { box-shadow: 0 0 0 0 rgba(26,58,42,0.3); }
-  50% { box-shadow: 0 0 0 6px rgba(26,58,42,0); }
-}
-.step-row.pending .step-dot { background: white; border-color: var(--border); }
-
-.step-info { flex: 1; padding-bottom: 1.6rem; }
-.step-name {
-  font-size: 0.92rem;
-  font-weight: 600;
-  margin-bottom: 0.2rem;
-}
-.step-row.done .step-name { color: var(--green-deep); }
-.step-row.active .step-name { color: var(--green-deep); }
-.step-row.pending .step-name { color: var(--text-muted); }
-.step-time {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-.step-row.active .step-time { color: var(--lime-dark); font-weight: 600; }
-
-/* SHOPPER CARD */
-.shopper-card {
-  background: var(--sage-light);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 1.4rem 1.6rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-.shopper-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--sage);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--green-deep);
-  flex-shrink: 0;
-  border: 2px solid var(--lime-dark);
-}
-.shopper-info { flex: 1; }
-.shopper-name { font-weight: 700; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 0.2rem; }
-.shopper-meta { font-size: 0.8rem; color: var(--text-muted); }
-.shopper-rating { color: var(--lime-dark); letter-spacing: 1px; font-size: 0.8rem; }
-.shopper-actions { display: flex; gap: 0.6rem; }
-.shopper-btn {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.5rem 0.9rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--green-deep);
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.shopper-btn:hover { background: var(--sage); }
-
-/* DELIVERY INFO */
-.delivery-info-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 1.4rem 1.6rem;
-  margin-bottom: 1.5rem;
-}
-.delivery-info-card h3 {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
-}
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  font-size: 0.88rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.info-row:last-child { border-bottom: none; }
-.info-label { color: var(--text-muted); flex-shrink: 0; margin-right: 1rem; }
-.info-val { font-weight: 600; color: var(--charcoal); text-align: right; }
-
-/* NOT FOUND */
-.not-found {
-  display: none;
-  text-align: center;
-  padding: 2.5rem 1rem;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  margin-bottom: 1.5rem;
-}
-.not-found.show { display: block; }
-.not-found-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
-.not-found h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--green-deep); margin-bottom: 0.4rem; }
-.not-found p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
-
-/* DEMO NOTE */
-.demo-note {
-  background: rgba(181,229,80,0.1);
-  border: 1px solid rgba(181,229,80,0.3);
-  border-radius: 12px;
-  padding: 0.9rem 1.1rem;
-  font-size: 0.82rem;
-  color: var(--text-mid);
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-}
-.demo-note strong { color: var(--green-deep); }
-
-/* RESPONSIVE */
-@media (max-width: 500px) {
-  .ref-input-row { flex-direction: column; }
-  .track-btn { width: 100%; }
-  .shopper-card { flex-direction: column; align-items: flex-start; }
-  .shopper-actions { width: 100%; }
-  .shopper-btn { flex: 1; text-align: center; }
-}
-
-/* ── NAV ── */
-#gs-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 5%;
-  background: rgba(250,247,240,0.95);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-logo {
-  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700;
-  color: var(--green-deep); letter-spacing: -0.03em; text-decoration: none;
-}
-.nav-logo span { color: var(--lime-dark); }
-.nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
-.nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--green-deep); font-weight: 600; }
-.nav-cta { background: var(--green-deep) !important; color: var(--cream) !important; padding: 0.5rem 1.2rem; border-radius: 50px; }
-.nav-cta:hover { background: var(--green-mid) !important; }
-.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
-.hamburger span { display: block; width: 22px; height: 2px; background: var(--green-deep); border-radius: 2px; }
-.mobile-menu {
-  display: none; position: absolute; top: 100%; left: 0; right: 0;
-  background: rgba(250,247,240,0.98); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 1.2rem 5%; flex-direction: column; gap: 0;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--text-mid); text-decoration: none; padding: 0.65rem 0; border-bottom: 1px solid var(--border); display: block; }
-.mobile-menu a:last-child { border-bottom: none; }
-.mobile-menu a.active { color: var(--green-deep); font-weight: 600; }
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-}
-
-/* ── FOOTER ── */
-#gs-footer { background: var(--green-deep); padding: 3.5rem 5% 2rem; }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-.footer-logo-text { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); margin-bottom: 0.8rem; display: block; }
-.footer-logo-text span { color: var(--lime); }
-.footer-tagline { font-size: 0.85rem; color: rgba(250,247,240,0.5); line-height: 1.7; max-width: 220px; }
-.footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,247,240,0.35); margin-bottom: 1rem; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-.footer-col ul a { font-size: 0.84rem; color: rgba(250,247,240,0.55); text-decoration: none; transition: color 0.2s; }
-.footer-col ul a:hover { color: var(--cream); }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
-.footer-bottom p { font-size: 0.78rem; color: rgba(250,247,240,0.35); }
-.footer-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.footer-badge { font-size: 0.7rem; font-weight: 600; color: rgba(250,247,240,0.4); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.22rem 0.55rem; }
-@media (max-width: 768px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
-@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
-
+:root{--green:#1A3A2A;--green-mid:#2A5240;--lime:#B5E550;--lime-dark:#8DB83A;--cream:#FAF7F0;--sage:#D4E8D0;--sage-light:#EEF7E8;--charcoal:#1C1C1C;--muted:#5A6B62;--mid:#3A4A40;--border:rgba(26,58,42,0.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal)}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:.95rem 5%;background:rgba(250,247,240,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--green);letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--lime-dark)}
+.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:var(--cream)!important;padding:.48rem 1.1rem;border-radius:50px;font-weight:600!important}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--green);border-radius:2px}
+.mob-menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,247,240,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1.1rem 5%;flex-direction:column}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:.97rem;font-weight:500;color:var(--mid);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--border);display:block}
+.mob-menu a:last-child{border-bottom:none;color:var(--green);font-weight:700}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+.page{max-width:680px;margin:0 auto;padding:7rem 5% 5rem}
+.search-card{background:white;border:1px solid var(--border);border-radius:20px;padding:1.8rem;margin-bottom:1.5rem}
+.search-card h1{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;color:var(--green);margin-bottom:.4rem}
+.search-card p{font-size:.87rem;color:var(--muted);margin-bottom:1.3rem;line-height:1.55}
+.ref-row{display:flex;gap:.7rem}
+.ref-input{flex:1;border:1px solid var(--border);border-radius:11px;padding:.7rem .95rem;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--charcoal);background:var(--cream);outline:none;text-transform:uppercase;letter-spacing:.06em;transition:border-color .2s}
+.ref-input:focus{border-color:var(--lime-dark)}
+.ref-input::placeholder{text-transform:none;letter-spacing:normal;color:var(--muted)}
+.track-btn{background:var(--green);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;padding:.7rem 1.4rem;border:none;border-radius:11px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.track-btn:hover{background:var(--green-mid)}
+@media(max-width:500px){.ref-row{flex-direction:column}.track-btn{width:100%}}
+.demo-note{background:rgba(181,229,80,.1);border:1px solid rgba(181,229,80,.3);border-radius:12px;padding:.85rem 1.1rem;font-size:.81rem;color:var(--mid);line-height:1.5;margin-bottom:1.5rem;display:flex;gap:.6rem}
+.result{display:none}
+.result.show{display:block}
+.not-found{display:none;text-align:center;padding:2.5rem 1rem;background:white;border:1px solid var(--border);border-radius:20px;margin-bottom:1.5rem}
+.not-found.show{display:block}
+.not-found-icon{font-size:2rem;margin-bottom:.7rem}
+.not-found h3{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--green);margin-bottom:.35rem}
+.not-found p{font-size:.85rem;color:var(--muted);line-height:1.55}
+/* ORDER SUMMARY */
+.order-summary{background:var(--green);border-radius:18px;padding:1.4rem 1.7rem;margin-bottom:1.3rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ref-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,247,240,.4);margin-bottom:.22rem}
+.ref-val{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--lime);letter-spacing:.05em}
+.order-meta{font-size:.8rem;color:rgba(250,247,240,.5);margin-top:.4rem;line-height:1.6}
+.status-pill{background:rgba(181,229,80,.15);border:1px solid rgba(181,229,80,.3);color:var(--lime);font-size:.76rem;font-weight:700;padding:.32rem .85rem;border-radius:50px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;align-self:flex-start}
+/* TIMELINE */
+.timeline-card{background:white;border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.7rem;margin-bottom:1.3rem}
+.timeline-card h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--green);margin-bottom:1.4rem}
+.step-row{display:flex;gap:.9rem;position:relative}
+.step-row:not(:last-child) .dot-col::after{content:'';position:absolute;top:26px;left:11px;width:2px;height:calc(100% - 2px);background:var(--border)}
+.step-row.done .dot-col::after{background:var(--lime-dark)}
+.step-row.active .dot-col::after{background:linear-gradient(to bottom,var(--lime-dark),var(--border))}
+.dot-col{display:flex;flex-direction:column;align-items:center;position:relative;width:24px;flex-shrink:0;padding-top:2px}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);background:white;display:flex;align-items:center;justify-content:center;font-size:.62rem;flex-shrink:0;position:relative;z-index:1;transition:all .3s}
+.step-row.done .dot{background:var(--lime-dark);border-color:var(--lime-dark);color:white;font-size:.72rem}
+.step-row.active .dot{background:var(--green);border-color:var(--green);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,58,42,.3)}50%{box-shadow:0 0 0 6px rgba(26,58,42,0)}}
+.step-info{flex:1;padding-bottom:1.5rem}
+.step-name{font-size:.9rem;font-weight:600;margin-bottom:.18rem}
+.step-row.done .step-name,.step-row.active .step-name{color:var(--green)}
+.step-row.pending .step-name{color:var(--muted)}
+.step-time{font-size:.76rem;color:var(--muted)}
+.step-row.active .step-time{color:var(--lime-dark);font-weight:600}
+/* PERSON CARDS */
+.person-card{background:var(--sage-light);border:1px solid var(--border);border-radius:18px;padding:1.3rem 1.5rem;margin-bottom:1.3rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.person-card.rider-card{background:white}
+.person-av{width:50px;height:50px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:var(--green);flex-shrink:0;border:2px solid var(--lime-dark)}
+.person-info{flex:1}
+.person-role{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-dark);margin-bottom:.2rem}
+.person-name{font-weight:700;font-size:.95rem;color:var(--charcoal);margin-bottom:.18rem}
+.person-rating{color:var(--lime-dark);font-size:.78rem;letter-spacing:1px}
+.person-meta{font-size:.78rem;color:var(--muted)}
+.person-btns{display:flex;gap:.55rem}
+.person-btn{background:white;border:1px solid var(--border);border-radius:9px;padding:.45rem .85rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--green);cursor:pointer;transition:background .15s}
+.person-btn:hover{background:var(--sage)}
+/* ORDER DETAILS */
+.details-card{background:white;border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.6rem;margin-bottom:1.3rem}
+.details-card h3{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.95rem}
+.detail-row{display:flex;justify-content:space-between;align-items:flex-start;font-size:.87rem;padding:.48rem 0;border-bottom:1px solid var(--border)}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:var(--muted);flex-shrink:0;margin-right:1rem}
+.detail-val{font-weight:600;color:var(--charcoal);text-align:right}
+/* FOOTER */
+footer{background:var(--green);padding:3.2rem 5% 1.8rem}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+.f-logo{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--cream);display:block;margin-bottom:.7rem}
+.f-logo span{color:var(--lime)}
+.f-tag{font-size:.84rem;color:rgba(250,247,240,.5);line-height:1.7;max-width:210px}
+.f-col h4{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,247,240,.3);margin-bottom:.85rem}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.f-col ul a{font-size:.83rem;color:rgba(250,247,240,.55);text-decoration:none;transition:color .2s}
+.f-col ul a:hover{color:var(--cream)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+.f-bottom p{font-size:.76rem;color:rgba(250,247,240,.3)}
+.f-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.f-badge{font-size:.68rem;font-weight:600;color:rgba(250,247,240,.35);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.18rem .5rem}
+@media(max-width:768px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.f-grid{grid-template-columns:1fr}.f-bottom{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
-
-<nav id="gs-nav">
-  <a href="index.html" class="nav-logo">Gostall<span>.</span></a>
-  <ul class="nav-links"><li><a href="index.html#how-it-works" class="">How it works</a></li><li><a href="index.html#why-gostall" class="">Why Gostall</a></li><li><a href="index.html#earn" class="">Earn with us</a></li><li><a href="tracking.html" class="active">Track order</a></li><li><a href="shop.html" class="nav-cta">Shop now</a></li></ul>
-  <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+<nav>
+  <a href="index.html" class="logo">Gostall<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#how-it-works">How it works</a></li>
+    <li><a href="join.html">Join as shopper/rider</a></li>
+    <li><a href="tracking.html" style="color:var(--green);font-weight:600">Track order</a></li>
+    <li><a href="shop.html" class="nav-cta">Shop now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.querySelector('.mob-menu').classList.toggle('open')" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
-  <div class="mobile-menu"><a href="index.html#how-it-works" class="">How it works</a><a href="index.html#why-gostall" class="">Why Gostall</a><a href="index.html#earn" class="">Earn with us</a><a href="tracking.html" class="active">Track order</a><a href="shop.html" style="color:var(--green-deep);font-weight:700;">Shop now →</a></div>
+  <div class="mob-menu">
+    <a href="index.html#how-it-works">How it works</a>
+    <a href="join.html">Join as shopper/rider</a>
+    <a href="tracking.html">Track order</a>
+    <a href="shop.html">Shop now →</a>
+  </div>
 </nav>
 
-<div class="tracking-page">
-
-  <!-- SEARCH -->
-  <div class="ref-search">
+<div class="page">
+  <div class="search-card">
     <h1>Track your order</h1>
-    <p>Enter your order reference number to see live status, shopper details, and estimated delivery time.</p>
-    <div class="ref-input-row">
+    <p>Enter your order reference number to see your shopper, rider, and live delivery status.</p>
+    <div class="ref-row">
       <input type="text" class="ref-input" id="ref-input" placeholder="e.g. GST-A3K9XF" maxlength="12">
       <button class="track-btn" onclick="trackOrder()">Track order</button>
     </div>
   </div>
 
   <div class="demo-note">
-    💡 <span><strong>Demo mode:</strong> Enter any reference starting with <strong>GST-</strong> to see a sample order in progress. In production, this pulls live data from your backend.</span>
+    💡 <span><strong>Demo:</strong> Enter any reference starting with <strong>GST-</strong> to preview a live order. In production this pulls real data from your backend.</span>
   </div>
 
-  <!-- NOT FOUND -->
   <div class="not-found" id="not-found">
     <div class="not-found-icon">🔍</div>
     <h3>Reference not found</h3>
-    <p>We couldn't find an order with that reference. Double-check the number in your confirmation email or receipt.</p>
+    <p>We couldn't find an order with that reference. Double-check the number from your confirmation email.</p>
   </div>
 
-  <!-- RESULT -->
-  <div class="tracking-result" id="tracking-result">
-
-    <!-- ORDER SUMMARY -->
-    <div class="order-summary-card">
+  <div class="result" id="result">
+    <div class="order-summary">
       <div>
-        <div class="order-ref-label">Order reference</div>
-        <div class="order-ref-val" id="tr-ref">GST-000000</div>
-        <div class="order-meta" id="tr-meta">Placed today · Delivery to <span id="tr-address">your address</span></div>
+        <div class="ref-label">Order reference</div>
+        <div class="ref-val" id="r-ref">GST-000000</div>
+        <div class="order-meta" id="r-meta">Placed today · Delivering to your address</div>
       </div>
-      <div class="order-status-pill" id="tr-status-pill">In progress</div>
+      <div class="status-pill" id="r-status">In progress</div>
     </div>
 
-    <!-- SHOPPER CARD -->
-    <div class="shopper-card">
-      <div class="shopper-avatar" id="tr-avatar">KO</div>
-      <div class="shopper-info">
-        <div class="shopper-name" id="tr-shopper-name">Kingsley O.</div>
-        <div class="shopper-rating">★★★★★</div>
-        <div class="shopper-meta" id="tr-shopper-meta">Verified shopper · 47 completed orders · Surulere</div>
+    <!-- SHOPPER -->
+    <div class="person-card" id="shopper-card">
+      <div class="person-av" id="shopper-av">KO</div>
+      <div class="person-info">
+        <div class="person-role">Your shopper</div>
+        <div class="person-name" id="shopper-name">Kingsley O.</div>
+        <div class="person-rating">★★★★★</div>
+        <div class="person-meta" id="shopper-meta">Verified · 47 completed orders</div>
       </div>
-      <div class="shopper-actions">
-        <button class="shopper-btn">💬 Chat</button>
-        <button class="shopper-btn">📞 Call</button>
-      </div>
-    </div>
-
-    <!-- PROGRESS STEPS -->
-    <div class="progress-card">
-      <h3>Order progress</h3>
-      <div class="steps-track" id="steps-track">
-        <!-- Injected by JS -->
+      <div class="person-btns">
+        <button class="person-btn">💬 Chat</button>
+        <button class="person-btn">📞 Call</button>
       </div>
     </div>
 
-    <!-- DELIVERY INFO -->
-    <div class="delivery-info-card">
+    <!-- RIDER (shown when dispatched) -->
+    <div class="person-card rider-card" id="rider-card" style="display:none">
+      <div class="person-av" id="rider-av" style="border-color:var(--green)">TF</div>
+      <div class="person-info">
+        <div class="person-role" style="color:var(--green)">Your rider</div>
+        <div class="person-name" id="rider-name">Tunde F.</div>
+        <div class="person-rating">★★★★★</div>
+        <div class="person-meta" id="rider-meta">Verified rider · On the way to you</div>
+      </div>
+      <div class="person-btns">
+        <button class="person-btn">💬 Chat</button>
+        <button class="person-btn">📞 Call</button>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline-card">
+      <h3>Order timeline</h3>
+      <div id="timeline"></div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details-card">
       <h3>Order details</h3>
-      <div class="info-row"><span class="info-label">Placed</span><span class="info-val" id="tr-placed">—</span></div>
-      <div class="info-row"><span class="info-label">Deliver to</span><span class="info-val" id="tr-deliver-to">—</span></div>
-      <div class="info-row"><span class="info-label">Est. arrival</span><span class="info-val" id="tr-eta">—</span></div>
-      <div class="info-row"><span class="info-label">Items</span><span class="info-val" id="tr-items">—</span></div>
-      <div class="info-row"><span class="info-label">Total paid</span><span class="info-val" id="tr-total">—</span></div>
-      <div class="info-row"><span class="info-label">Payment</span><span class="info-val">Paystack · Confirmed ✓</span></div>
+      <div class="detail-row"><span class="detail-label">Placed</span><span class="detail-val" id="d-placed">—</span></div>
+      <div class="detail-row"><span class="detail-label">Delivering to</span><span class="detail-val" id="d-addr">—</span></div>
+      <div class="detail-row"><span class="detail-label">Est. delivery</span><span class="detail-val" id="d-eta">—</span></div>
+      <div class="detail-row"><span class="detail-label">Items</span><span class="detail-val" id="d-items">—</span></div>
+      <div class="detail-row"><span class="detail-label">Total paid</span><span class="detail-val" id="d-total">—</span></div>
+      <div class="detail-row"><span class="detail-label">Payment</span><span class="detail-val">Paystack · Confirmed ✓</span></div>
     </div>
-
   </div>
 </div>
 
-<footer id="gs-footer">
-  <div class="footer-top">
+<footer>
+  <div class="f-grid">
     <div>
-      <span class="footer-logo-text">Gostall<span>.</span></span>
-      <p class="footer-tagline">Fresh groceries, fetched by people who live near you. Fast, transparent, community-powered.</p>
+      <span class="f-logo">Gostall<span>.</span></span>
+      <p class="f-tag">Order from our catalogue. A shopper picks it fresh from the market. A rider delivers to your door.</p>
     </div>
-    <div class="footer-col">
-      <h4>Platform</h4>
-      <ul>
-        <li><a href="shop.html">Shop groceries</a></li>
-        <li><a href="tracking.html">Track your order</a></li>
-        <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="index.html#earn">Earn as a shopper</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About us</a></li>
-        <li><a href="#">Safety</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="#">Terms of service</a></li>
-        <li><a href="#">Privacy policy</a></li>
-        <li><a href="#">Shopper agreement</a></li>
-      </ul>
-    </div>
+    <div class="f-col"><h4>For customers</h4><ul>
+      <li><a href="shop.html">Shop groceries</a></li>
+      <li><a href="tracking.html">Track your order</a></li>
+      <li><a href="index.html#how-it-works">How it works</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Work with us</h4><ul>
+      <li><a href="join.html">Become a shopper</a></li>
+      <li><a href="join.html">Become a rider</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Company</h4><ul>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul></div>
   </div>
-  <div class="footer-bottom">
+  <div class="f-bottom">
     <p>© 2025 Gostall. Built for Nigerian markets.</p>
-    <div class="footer-badges">
-      <span class="footer-badge">Lagos, NG</span>
-      <span class="footer-badge">Paystack secured</span>
-      <span class="footer-badge">ID verified shoppers</span>
+    <div class="f-badges">
+      <span class="f-badge">Lagos, NG</span>
+      <span class="f-badge">Paystack secured</span>
+      <span class="f-badge">Verified shoppers & riders</span>
     </div>
   </div>
 </footer>
 
 <script>
+function trackOrder() {
+  const raw = document.getElementById('ref-input').value.trim().toUpperCase();
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('not-found').classList.remove('show');
+  if (!raw.startsWith('GST-') || raw.length < 7) {
+    document.getElementById('not-found').classList.add('show');
+    return;
+  }
+  const order = buildMockOrder(raw);
+  populate(order);
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
-  // ── MOCK ORDER DATA ─────────────────────────────────────────────────────
-  // In production, replace with a fetch() call to your backend API.
-  function getMockOrder(ref) {
-    const shoppers = [
-      { initials:'KO', name:'Kingsley O.', meta:'Verified shopper · 47 orders · Surulere' },
-      { initials:'AA', name:'Adeola A.',   meta:'Verified shopper · 32 orders · Yaba' },
-      { initials:'TE', name:'Tunde E.',    meta:'Verified shopper · 61 orders · Gbagada' },
-      { initials:'FM', name:'Fatima M.',   meta:'Verified shopper · 19 orders · Ikorodu' },
-    ];
-    const seed = ref.charCodeAt(ref.length - 1) % shoppers.length;
-    const shopper = shoppers[seed];
-    const stageMap = ['confirmed','shopping','on_the_way','delivered'];
-    const stageIdx = ref.charCodeAt(4) % 3; // 0,1,2 so it's always in-progress for demo
+function buildMockOrder(ref) {
+  const now = new Date();
+  const placed = new Date(now - 28 * 60000);
+  const eta = new Date(now.getTime() + 38 * 60000);
+  const ft = d => d.toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' });
+  const fd = d => d.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
 
-    const now = new Date();
-    const placed = new Date(now - 25*60*1000);
-    const eta = new Date(now.getTime() + (40 - stageIdx*12)*60*1000);
+  // stage: 0=confirmed, 1=shopper heading to market, 2=shopping, 3=rider dispatched, 4=delivered
+  const stage = ref.charCodeAt(ref.length - 1) % 4;
 
-    const fmtTime = d => d.toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' });
-    const fmtDate = d => d.toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' });
+  const shoppers = [
+    { av: 'KO', name: 'Kingsley O.', meta: 'Verified · 47 completed orders · Surulere' },
+    { av: 'AA', name: 'Adeola A.',   meta: 'Verified · 32 completed orders · Yaba' },
+    { av: 'TE', name: 'Tunde E.',    meta: 'Verified · 61 completed orders · Gbagada' },
+  ];
+  const riders = [
+    { av: 'TF', name: 'Tunde F.',   meta: 'Verified rider · On the way to you' },
+    { av: 'EM', name: 'Emeka M.',   meta: 'Verified rider · 3 mins away' },
+    { av: 'SA', name: 'Sola A.',    meta: 'Verified rider · Dispatched' },
+  ];
+  const si = ref.charCodeAt(4) % shoppers.length;
+  const ri = ref.charCodeAt(5) % riders.length;
 
-    const steps = [
-      { name:'Order confirmed',        time: fmtTime(placed),                             state: 'done',   icon:'✓' },
-      { name:'Shopper matched',        time: fmtTime(new Date(placed.getTime()+3*60000)), state: 'done',   icon:'✓' },
-      { name:'Shopper at the market',  time: stageIdx >= 1 ? fmtTime(new Date(placed.getTime()+8*60000)) : 'Pending', state: stageIdx >= 1 ? (stageIdx === 1 ? 'active' : 'done') : 'pending', icon: stageIdx > 1 ? '✓' : '●' },
-      { name:'Shopping in progress',   time: stageIdx >= 1 ? 'In progress' : 'Pending',   state: stageIdx === 1 ? 'active' : (stageIdx > 1 ? 'done' : 'pending'), icon: stageIdx > 1 ? '✓' : '●' },
-      { name:'On the way to you',      time: stageIdx >= 2 ? fmtTime(new Date(placed.getTime()+22*60000)) : 'Pending', state: stageIdx === 2 ? 'active' : (stageIdx > 2 ? 'done' : 'pending'), icon: stageIdx > 2 ? '✓' : '●' },
-      { name:'Delivered',              time: 'Est. ' + fmtTime(eta),                      state: 'pending', icon:'📦' },
-    ];
+  const steps = [
+    { name: 'Order confirmed & payment received', time: ft(placed), state: 'done' },
+    { name: 'Shopper matched & heading to market', time: ft(new Date(placed.getTime() + 3 * 60000)), state: stage >= 1 ? 'done' : 'active' },
+    { name: 'Shopper at market — picking your items', time: stage >= 2 ? ft(new Date(placed.getTime() + 9 * 60000)) : 'Pending', state: stage === 2 ? 'active' : stage > 2 ? 'done' : 'pending' },
+    { name: 'Rider dispatched — items packed & picked up', time: stage >= 3 ? ft(new Date(placed.getTime() + 22 * 60000)) : 'Pending', state: stage === 3 ? 'active' : stage > 3 ? 'done' : 'pending' },
+    { name: 'Delivered to your door', time: 'Est. ' + ft(eta), state: stage >= 4 ? 'done' : 'pending' },
+  ];
 
-    const statusLabels = ['Order confirmed','Shopping now','On the way','Delivered'];
+  const statusLabels = ['Shopper matched', 'Shopper at market', 'Shopping in progress', 'Rider on the way', 'Delivered'];
+  const addr = sessionStorage.getItem('gst_last_addr') || '12 Bode Thomas Street, Surulere';
 
-    return {
-      ref, shopper, steps,
-      statusLabel: statusLabels[Math.min(stageIdx + 1, 3)],
-      placed: fmtDate(placed) + ' · ' + fmtTime(placed),
-      address: sessionStorage.getItem('gst_last_address') || '12 Bode Thomas Street, Surulere',
-      eta: fmtTime(eta) + ' today (estimated)',
-      items: (3 + stageIdx) + ' items',
-      total: '₦' + (8500 + stageIdx * 1200).toLocaleString('en-NG'),
-    };
+  return {
+    ref, stage, steps,
+    shopper: shoppers[si], rider: riders[ri],
+    statusLabel: statusLabels[Math.min(stage, 4)],
+    placed: fd(placed) + ' · ' + ft(placed),
+    addr,
+    eta: ft(eta) + ' today (estimated)',
+    items: (3 + stage) + ' items',
+    total: '₦' + (9200 + stage * 800).toLocaleString('en-NG'),
+  };
+}
+
+function populate(o) {
+  document.getElementById('r-ref').textContent = o.ref;
+  document.getElementById('r-meta').textContent = 'Placed today · Delivering to ' + o.addr;
+  document.getElementById('r-status').textContent = o.statusLabel;
+  document.getElementById('shopper-av').textContent = o.shopper.av;
+  document.getElementById('shopper-name').textContent = o.shopper.name;
+  document.getElementById('shopper-meta').textContent = o.shopper.meta;
+
+  // Show rider card only when dispatched
+  const riderCard = document.getElementById('rider-card');
+  if (o.stage >= 3) {
+    riderCard.style.display = 'flex';
+    document.getElementById('rider-av').textContent = o.rider.av;
+    document.getElementById('rider-name').textContent = o.rider.name;
+    document.getElementById('rider-meta').textContent = o.rider.meta;
+  } else {
+    riderCard.style.display = 'none';
   }
 
-  function renderSteps(steps) {
-    return steps.map((s, i) => `
-      <div class="step-row ${s.state}">
-        <div class="step-dot-col">
-          <div class="step-dot">${s.state === 'done' ? '✓' : (s.state === 'active' ? '' : '')}</div>
-        </div>
-        <div class="step-info">
-          <div class="step-name">${s.name}</div>
-          <div class="step-time">${s.time}</div>
-        </div>
-      </div>
-    `).join('');
-  }
+  document.getElementById('timeline').innerHTML = o.steps.map(s =>
+    '<div class="step-row ' + s.state + '">' +
+      '<div class="dot-col"><div class="dot">' + (s.state === 'done' ? '✓' : '') + '</div></div>' +
+      '<div class="step-info"><div class="step-name">' + s.name + '</div><div class="step-time">' + s.time + '</div></div>' +
+    '</div>'
+  ).join('');
 
-  function trackOrder() {
-    const raw = document.getElementById('ref-input').value.trim().toUpperCase();
-    const resultEl = document.getElementById('tracking-result');
-    const notFound = document.getElementById('not-found');
+  document.getElementById('d-placed').textContent = o.placed;
+  document.getElementById('d-addr').textContent = o.addr;
+  document.getElementById('d-eta').textContent = o.eta;
+  document.getElementById('d-items').textContent = o.items;
+  document.getElementById('d-total').textContent = o.total;
+}
 
-    resultEl.classList.remove('show');
-    notFound.classList.remove('show');
-
-    if (!raw.startsWith('GST-') || raw.length < 7) {
-      notFound.classList.add('show');
-      return;
-    }
-
-    const order = getMockOrder(raw);
-
-    document.getElementById('tr-ref').textContent = order.ref;
-    document.getElementById('tr-meta').innerHTML = 'Placed today · Delivery to <span id="tr-address">' + order.address + '</span>';
-    document.getElementById('tr-status-pill').textContent = order.statusLabel;
-    document.getElementById('tr-avatar').textContent = order.shopper.initials;
-    document.getElementById('tr-shopper-name').textContent = order.shopper.name;
-    document.getElementById('tr-shopper-meta').textContent = order.shopper.meta;
-    document.getElementById('steps-track').innerHTML = renderSteps(order.steps);
-    document.getElementById('tr-placed').textContent = order.placed;
-    document.getElementById('tr-deliver-to').textContent = order.address;
-    document.getElementById('tr-eta').textContent = order.eta;
-    document.getElementById('tr-items').textContent = order.items;
-    document.getElementById('tr-total').textContent = order.total;
-
-    resultEl.classList.add('show');
-    resultEl.scrollIntoView({ behavior:'smooth', block:'start' });
-  }
-
-  // Auto-track if ref passed via URL or sessionStorage
-  window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const urlRef = params.get('ref');
-    const storedRef = sessionStorage.getItem('gst_last_ref');
-    const ref = urlRef || storedRef;
-    if (ref) {
-      document.getElementById('ref-input').value = ref;
-      trackOrder();
-    }
-  });
-
-  // Allow Enter key
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('ref-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter') trackOrder();
-    });
-  });
+// Auto-track from URL param or session
+window.addEventListener('DOMContentLoaded', () => {
+  const ref = new URLSearchParams(window.location.search).get('ref') || sessionStorage.getItem('gst_last_ref');
+  if (ref) { document.getElementById('ref-input').value = ref; trackOrder(); }
+  document.getElementById('ref-input').addEventListener('keydown', e => { if (e.key === 'Enter') trackOrder(); });
+});
 </script>
 </body>
 </html>
